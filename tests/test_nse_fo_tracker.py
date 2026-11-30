@@ -89,3 +89,27 @@ def test_find_tracker_url_accepts_official_nseindia_in_host():
         "F&amp;O Stock Introduction and Exclusion Tracker</a>"
     )
     assert find_tracker_url(html).startswith("https://nsearchives.nseindia.in/")
+
+
+def test_get_tracker_workbook_retries_non_xlsx_service_response(monkeypatch):
+    import fii_engine.nse_fo_tracker as tracker
+
+    responses = iter([b"<html>temporarily unavailable</html>", b"PK\\x03\\x04valid-xlsx"])
+    sleeps = []
+
+    def fake_get(*args, **kwargs):
+        return next(responses)
+
+    monkeypatch.setattr(tracker, "_get", fake_get)
+    monkeypatch.setattr(tracker.time, "sleep", sleeps.append)
+
+    payload, error = tracker._get_tracker_workbook(
+        "https://nsearchives.nseindia.in/files/tracker.xlsx",
+        tracker.SOURCE_PAGE,
+        attempts=3,
+        retry_delay_seconds=0.25,
+    )
+
+    assert payload.startswith(b"PK")
+    assert error is None
+    assert sleeps == [0.25]
