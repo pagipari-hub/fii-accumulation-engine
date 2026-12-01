@@ -1,28 +1,34 @@
 {
   "dataset": "nse_shareholding_fpi_ownership",
   "publisher": "National Stock Exchange of India",
-  "retrieved_at_utc": "2026-11-24T02:26:48.881097+00:00",
+  "retrieved_at_utc": "2026-12-01T05:57:27.360077+00:00",
   "status": "partial_xbrl_coverage",
   "source_page": "https://www.nseindia.com/companies-listing/corporate-filings-shareholding-pattern/",
   "master_url": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities",
-  "master_raw_path": "data/raw/shareholding/shareholding_master_8ef1603f82316b29.json",
-  "master_raw_sha256": "8ef1603f82316b29b6bf13a8dfd4faede8856742ead6ed9fda7fdce37bdc0e28",
-  "universe_sha256": "68e2eac52f778cb8b1b63c2dd5617386a942b6313553f58ef2ef7f4260dfa469",
+  "master_raw_path": "data/raw/shareholding/shareholding_master_432076821818492c.json",
+  "master_raw_sha256": "432076821818492c9392bd0fad5f973a31ea1c0548346995e8001e6210086c12",
+  "universe_sha256": "d16edea79577515828800ae531b19f716c7497312dfa138301b05a361b19c2ef",
   "current_universe_count": 501,
-  "master_records_for_current_universe": 495,
+  "master_records_for_current_universe": 496,
   "reporting_dates": [
     "2026-09-30"
   ],
   "identity_status_counts": {
     "identity_unverified": 3,
     "isin_mismatch": 143,
-    "verified": 349
+    "verified": 350
   },
-  "eligible_filing_count": 349,
+  "eligible_filing_count": 350,
   "fetched_filing_count": 0,
   "reused_filing_count": 0,
-  "fetch_error_count": 349,
+  "fetch_error_count": 350,
   "fetch_errors": [
+    {
+      "record_id": "216427",
+      "symbol": "HEGRAPHITE",
+      "status": "untrusted_xbrl_url",
+      "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1761708_27112026115651_WEB.xml"
+    },
     {
       "record_id": "216400",
       "symbol": "ALKEM",
@@ -2126,11 +2132,11 @@
   "latest_quarter_parsed_count": 0,
   "latest_quarter_coverage_pct": 0.0,
   "ownership_current_path": "data/raw/shareholding/shareholding_ownership_current.csv",
-  "ownership_snapshot_path": "data/snapshots/shareholding_ownership/shareholding_ownership_2026-09-30_007badc507a20b00.csv",
-  "ownership_snapshot_sha256": "007badc507a20b00b88b69b0e03e900b408c55f45561038a25ae7047c4a64c39",
-  "ownership_current_sha256": "007badc507a20b00b88b69b0e03e900b408c55f45561038a25ae7047c4a64c39",
-  "master_snapshot_path": "data/snapshots/shareholding_master/shareholding_master_2026-09-30_3a478e7134701072.json",
-  "master_snapshot_sha256": "3a478e7134701072a5eba37158c55269b5fe1be4e2e6215a17a5e416881dbd78",
+  "ownership_snapshot_path": "data/snapshots/shareholding_ownership/shareholding_ownership_2026-09-30_e02954d978375c9e.csv",
+  "ownership_snapshot_sha256": "e02954d978375c9e8b6d4a0690033df82ed561b5169e67546f186fdc8d542118",
+  "ownership_current_sha256": "e02954d978375c9e8b6d4a0690033df82ed561b5169e67546f186fdc8d542118",
+  "master_snapshot_path": "data/snapshots/shareholding_master/shareholding_master_2026-09-30_e214d40f659cfb62.json",
+  "master_snapshot_sha256": "e214d40f659cfb627909d4a6ecf9d89b2b8a10f2c10edd21bc58029382eb7c2c",
   "parser_version": 4,
   "source_boundaries": [
     "Only current Nifty 500 symbols are included in the current ownership view.",
