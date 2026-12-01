@@ -199,6 +199,33 @@ def compare_snapshots(
     both_up = sum(r["fpi_total_direction"] == "both_up" for r in comparable)
     both_down = sum(r["fpi_total_direction"] == "both_down" for r in comparable)
     mixed = sum(r["fpi_total_direction"] == "mixed_or_denominator_effect" for r in comparable)
+    rankable = [
+        row for row in comparable
+        if row["delta_fpi_total_ownership_percentage_points"] != ""
+    ]
+    increases = sorted(
+        (
+            row for row in rankable
+            if Decimal(row["delta_fpi_total_ownership_percentage_points"]) > 0
+        ),
+        key=lambda row: Decimal(row["delta_fpi_total_ownership_percentage_points"]),
+        reverse=True,
+    )[:20]
+    decreases = sorted(
+        (
+            row for row in rankable
+            if Decimal(row["delta_fpi_total_ownership_percentage_points"]) < 0
+        ),
+        key=lambda row: Decimal(row["delta_fpi_total_ownership_percentage_points"]),
+    )[:20]
+    def _rank_entry(row: dict) -> dict:
+        return {
+            "symbol": row["symbol"],
+            "isin": row["isin"],
+            "delta_fpi_ownership_percentage_points": row["delta_fpi_total_ownership_percentage_points"],
+            "delta_fpi_shares": row["delta_fpi_total_shares"],
+            "direction": row["fpi_total_direction"],
+        }
     manifest = {
         "dataset": "quarterly_fpi_ownership_comparison",
         "parser_version": PARSER_VERSION,
@@ -213,6 +240,12 @@ def compare_snapshots(
             "mixed_or_denominator_effect": mixed,
             "not_comparable": len(comparable) - both_up - both_down - mixed,
         },
+        "top_20_increases_by_fpi_ownership_percentage_points": [
+            _rank_entry(row) for row in increases
+        ],
+        "top_20_decreases_by_fpi_ownership_percentage_points": [
+            _rank_entry(row) for row in decreases
+        ],
         "interpretation_boundary": [
             "FPI Category I/II and total FPI are distinct reported measures.",
             "foreign_institutions_total_shares is broader than FPI and is never relabelled FPI.",
