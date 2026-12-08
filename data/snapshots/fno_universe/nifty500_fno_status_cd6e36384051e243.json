@@ -1,0 +1,30 @@
+{
+  "dataset": "nifty500_current_stock_fno_status",
+  "publisher": "NSE Indices + National Stock Exchange of India",
+  "generated_at_utc": "2026-12-08T03:57:18Z",
+  "nifty500_source_manifest": "data/snapshots/universe/nifty500_17886adbb366f169.json",
+  "nifty500_source_normalized_sha256": "17886adbb366f169450afe4e91e618eea8f3bf5f994bb61407483860e10b305d",
+  "nifty500_source_freshness_statement": "Data as on last trading day of the previous month",
+  "nifty500_source_effective_date": null,
+  "fno_underlying_source_manifest": "data/snapshots/fno_underlyings/fno_underlyings_3592146b1d2d2d4f_074336df7d7c59d2.json",
+  "fno_underlying_normalized_sha256": "074336df7d7c59d293c4e79ee0e4fe778abf63d79daf8e85240c67d644e43f93",
+  "fno_current_retrieval_manifest": "data/raw/fno_underlyings/fno_underlyings_current_manifest.json",
+  "fno_membership_retrieved_at_utc": "2026-12-08T03:57:18Z",
+  "fno_membership_effective_date": null,
+  "tracker_reconciliation_status": "pass",
+  "tracker_reconciliation_mismatch_count": 0,
+  "symbol_aliases_sha256": "d6a72ee7ea05ae3a34e827e4aac262c4d62bbe457a199cf9756db570612d45c8",
+  "output_sha256": "cd6e36384051e2435a37731add5d05aa7cc6da39650a31631fc6690708a0c321",
+  "counts": {
+    "nifty500_count": 500,
+    "eligible_count": 217,
+    "not_eligible_count": 283,
+    "unknown_count": 0,
+    "alias_match_count": 0
+  },
+  "status_semantics": {
+    "eligible": "symbol is present in NSE's current individual-stock F&O underlying list",
+    "not_eligible": "symbol is absent from NSE's current individual-stock F&O underlying list",
+    "unknown": "reserved for missing or unvalidated source data; none in this validated snapshot"
+  }
+}
