@@ -225,6 +225,7 @@ jobs:
         if: github.event_name != 'pull_request'
         run: python -m fii_engine.issuer_shareholding_fallback --root .
 
+      # XBRL URLs may use either official NSE archive hostname; identity still requires exact document path and SHA-256.
       - name: Capture official NSE shareholding filings and FPI ownership
         if: github.event_name != 'pull_request'
         run: python -m fii_engine.nse_shareholding_ingest --repo-root . --identity-crosswalk data/raw/shareholding/identity_evidence/shareholding_bse_scripcode_isin_crosswalk.csv
