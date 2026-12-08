@@ -94,9 +94,28 @@ jobs:
               if json.loads(path.read_text(encoding="utf-8")).get("output_sha256") == status_hash
           )
           counts = status_manifest["counts"]
-          assert counts["nifty500_count"] == 501
-          assert counts["eligible_count"] + counts["not_eligible_count"] == 501
+          # Validate against the exact point-in-time constituent source snapshot,
+          # not a hard-coded count: the official Nifty 500 file can change over time.
+          nifty_source_manifest_path = Path(status_manifest["nifty500_source_manifest"])
+          assert nifty_source_manifest_path.is_file(), nifty_source_manifest_path
+          nifty_source_manifest = json.loads(
+              nifty_source_manifest_path.read_text(encoding="utf-8")
+          )
+          expected_constituents = nifty_source_manifest["constituent_count"]
+          status_rows = list(__import__("csv").DictReader(status_csv.open(encoding="utf-8")))
+          status_symbols = [row["symbol"] for row in status_rows]
+          assert len(status_rows) == expected_constituents, (
+              f"status CSV rows {len(status_rows)} != source constituents {expected_constituents}"
+          )
+          assert len(set(status_symbols)) == expected_constituents, (
+              "status CSV contains duplicate or missing symbols"
+          )
+          assert counts["nifty500_count"] == expected_constituents, (
+              f"manifest count {counts['nifty500_count']} != source constituents {expected_constituents}"
+          )
+          assert counts["eligible_count"] + counts["not_eligible_count"] == expected_constituents
           assert counts["unknown_count"] == 0
+          print("Nifty 500 source constituent count:", expected_constituents)
           current_fno_manifest = json.loads(
               Path("data/raw/fno_underlyings/fno_underlyings_current_manifest.json").read_text(encoding="utf-8")
           )
