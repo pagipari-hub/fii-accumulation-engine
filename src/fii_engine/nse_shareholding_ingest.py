@@ -16,7 +16,7 @@ from urllib.parse import urlparse
 from fii_engine.nse_shareholding_probe import BASE, MASTER_URL, PAGE, _get
 from fii_engine.nse_shareholding_xbrl import parse_xbrl
 
-TRUSTED_XBRL_HOST = "nsearchives.nseindia.com"
+TRUSTED_XBRL_HOSTS = frozenset({"nsearchives.nseindia.com", "nsearchives.nseindia.in"})
 TRUSTED_XBRL_PATH = "/corporate/xbrl/"
 UNIVERSE_PATH = "data/raw/universe/nifty500_current.csv"
 PARSER_VERSION = 4
@@ -211,7 +211,10 @@ def _metadata(master_row: dict, stock: dict, identity_evidence: dict | None = No
         exact_evidence = (
             identity_evidence.get("reporting_date") == reporting_date
             and identity_evidence.get("master_record_id") == str(master_row.get("recordId") or "").strip()
-            and identity_evidence.get("master_xbrl_url") == str(master_row.get("xbrl") or "").strip()
+            and _same_nse_xbrl_document(
+                identity_evidence.get("master_xbrl_url", ""),
+                str(master_row.get("xbrl") or "").strip(),
+            )
             and identity_evidence.get("universe_isin", "").strip().upper() == stock["isin"].upper()
             and identity_evidence.get("bse_isin", "").strip().upper() == stock["isin"].upper()
             and identity_evidence.get("bse_crosswalk_status") in ALLOWED_CROSSWALK_STATUSES
@@ -253,11 +256,26 @@ def _metadata(master_row: dict, stock: dict, identity_evidence: dict | None = No
     return result
 
 
+def _same_nse_xbrl_document(candidate_url: str, current_url: str) -> bool:
+    candidate = urlparse(candidate_url)
+    current = urlparse(current_url)
+    return (
+        candidate.scheme == current.scheme == "https"
+        and (candidate.hostname or "").lower() in TRUSTED_XBRL_HOSTS
+        and (current.hostname or "").lower() in TRUSTED_XBRL_HOSTS
+        and candidate.path.startswith(TRUSTED_XBRL_PATH)
+        and candidate.path == current.path
+        and candidate.params == current.params
+        and candidate.query == current.query
+        and candidate.fragment == current.fragment
+    )
+
+
 def _trusted_xbrl_url(url: str) -> bool:
     parsed = urlparse(url)
     return (
         parsed.scheme == "https"
-        and parsed.hostname == TRUSTED_XBRL_HOST
+        and (parsed.hostname or "").lower() in TRUSTED_XBRL_HOSTS
         and parsed.path.startswith(TRUSTED_XBRL_PATH)
     )
 
