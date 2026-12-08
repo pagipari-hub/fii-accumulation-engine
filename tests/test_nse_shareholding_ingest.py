@@ -378,3 +378,44 @@ def test_missing_master_isin_with_wrong_reporting_date_cannot_use_name_fallback(
     }, evidence)
     assert identity["identity_status"] == "identity_unverified"
     assert identity["identity_join_method"] == "dated_bse_crosswalk_rejected"
+
+
+def test_official_nse_xbrl_archive_hostname_migration_preserves_document_identity():
+    old_url = "https://nsearchives.nseindia.com/corporate/xbrl/abc.xml"
+    new_url = "https://nsearchives.nseindia.in/corporate/xbrl/abc.xml"
+    assert module._same_nse_xbrl_document(old_url, new_url)
+    assert module._trusted_xbrl_url(old_url)
+    assert module._trusted_xbrl_url(new_url)
+    assert not module._same_nse_xbrl_document(
+        old_url,
+        "https://nsearchives.nseindia.in/corporate/xbrl/different.xml",
+    )
+    assert not module._trusted_xbrl_url(
+        "https://example.invalid/corporate/xbrl/abc.xml"
+    )
+
+
+def test_dated_bse_crosswalk_survives_nse_xbrl_host_migration():
+    evidence = {
+        "reporting_date": "2026-09-30",
+        "master_record_id": "301",
+        "master_xbrl_url": "https://nsearchives.nseindia.com/corporate/xbrl/abc.xml",
+        "universe_isin": "INE000A01001",
+        "bse_isin": "INE000A01001",
+        "bse_crosswalk_status": "verified_exact_dated_bse_scripcode_isin_match",
+        "xbrl_sha256": "b" * 64,
+        "bse_bhavcopy_sha256": "a" * 64,
+    }
+    master = _master_row(
+        "301", "ABC", "ABC Limited", "OLDISIN",
+        "09-OCT-2026 17:00:00", "N",
+        "https://nsearchives.nseindia.in/corporate/xbrl/abc.xml",
+    )
+    identity = module._metadata(master, {
+        "symbol": "ABC", "company_name": "ABC Limited", "isin": "INE000A01001",
+    }, evidence)
+    assert identity["identity_status"] == "verified"
+    assert identity["identity_join_method"] == evidence["bse_crosswalk_status"]
+    assert identity["isin"] == "OLDISIN"
+    assert identity["universe_isin"] == "INE000A01001"
+    assert identity["identity_evidence_xbrl_sha256"] == "b" * 64
