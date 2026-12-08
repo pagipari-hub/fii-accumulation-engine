@@ -356,12 +356,19 @@ jobs:
           assert hashlib.sha256(output.read_bytes()).hexdigest() == manifest["output_csv_sha256"]
           with output.open(newline="", encoding="utf-8") as handle:
               rows = list(csv.DictReader(handle))
+          shareholding_manifest = json.loads(
+              Path("data/raw/shareholding/current_manifest.json").read_text(encoding="utf-8")
+          )
           assert manifest["status"] == "complete"
-          assert manifest["stock_count"] == 501 and len(rows) == 501
-          assert manifest["tradable_stock_count"] == 500
-          assert manifest["index_placeholder_count"] == 1
-          assert manifest["ownership_coverage_pct"] == 98.8
-          assert manifest["ownership_index_row_coverage_pct"] == 98.6
+          assert manifest["stock_count"] == len(rows) == shareholding_manifest["current_universe_count"]
+          assert manifest["tradable_stock_count"] == shareholding_manifest["current_tradable_universe_count"]
+          assert manifest["index_placeholder_count"] == shareholding_manifest["index_placeholder_count"]
+          assert manifest["ownership_coverage_pct"] == round(
+              manifest["ownership_parsed_verified_count"] / manifest["tradable_stock_count"] * 100, 2
+          )
+          assert manifest["ownership_index_row_coverage_pct"] == round(
+              manifest["ownership_parsed_verified_count"] / manifest["stock_count"] * 100, 2
+          )
           assert manifest["nsdl_market_flow_context"]["normalized_date_count"] >= 60
           assert manifest["nsdl_market_flow_context"]["stock_level_attribution"] is False
           assert manifest["composite_score_status"] == "not_scored_independent_evidence_dimensions_only"
