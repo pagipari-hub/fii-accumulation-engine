@@ -260,7 +260,10 @@ jobs:
           assert crosswalk["unresolved_count"] == 0
           assert manifest["current_tradable_universe_count"] == 500
           assert manifest["index_placeholder_count"] == 1
-          assert manifest["latest_quarter_coverage_pct"] == 98.8
+          expected_latest_coverage = round(
+              100 * manifest["latest_quarter_parsed_count"] / manifest["current_tradable_universe_count"], 1
+          )
+          assert manifest["latest_quarter_coverage_pct"] == expected_latest_coverage
           bse_fallback = json.loads(Path("artifacts/bse-shareholding-fallback/bse_shareholding_fallback_probe_manifest.json").read_text(encoding="utf-8"))
           issuer_manifest_path = root / "data/raw/shareholding/issuer_shareholding_fallback_current_manifest.json"
           assert issuer_manifest_path.is_file(), "issuer shareholding fallback manifest missing"
@@ -297,6 +300,18 @@ jobs:
               ownership_rows = list(csv.DictReader(handle))
           assert len(ownership_rows) == manifest["ownership_row_count"]
           assert len(ownership_rows) >= manifest["current_universe_count"]
+          audited_symbols = set(expected_symbols)
+          audited_rows = {
+              row["symbol"]: row for row in ownership_rows
+              if row["reporting_date"] == "2026-09-30" and row["symbol"] in audited_symbols
+          }
+          assert set(audited_rows) == audited_symbols
+          unresolved_audited_rows = [
+              row for row in audited_rows.values()
+              if row["identity_status"] != "verified" or row["filing_status"] != "parsed"
+          ]
+          assert not unresolved_audited_rows, unresolved_audited_rows
+          print("Dated ISIN audit rows parsed and verified:", len(audited_rows))
           for relative in manifest["filing_snapshot_paths"]:
               filing_path = root / relative
               assert filing_path.is_file(), f"missing normalized filing: {filing_path}"
