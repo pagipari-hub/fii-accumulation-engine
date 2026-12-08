@@ -154,6 +154,8 @@ def _load_identity_crosswalk(path: Path | None) -> tuple[dict[str, dict], dict |
         raise ValueError("dated BSE identity crosswalk candidate count mismatch")
     if report.get("verified_count", -1) + report.get("unresolved_count", -1) != len(rows):
         raise ValueError("dated BSE identity crosswalk verified/unresolved counts do not reconcile")
+    if report.get("verified_count") != len(rows) or report.get("unresolved_count") != 0:
+        raise ValueError("dated BSE identity crosswalk contains unresolved candidates")
     if not digest:
         raise ValueError("dated BSE identity crosswalk has no source hash")
     source_reference = str(report.get("bse_source_path") or "").strip()
@@ -221,16 +223,12 @@ def _metadata(master_row: dict, stock: dict, identity_evidence: dict | None = No
             identity_evidence_bse_sha256 = identity_evidence["bse_bhavcopy_sha256"]
         elif isin:
             identity_status, join_method = "isin_mismatch", "dated_bse_crosswalk_rejected"
-        elif _normal_name(company_name) == _normal_name(stock["company_name"]):
-            identity_status, join_method = "verified", "symbol_and_company_name"
         else:
             identity_status, join_method = "identity_unverified", "dated_bse_crosswalk_rejected"
     elif isin:
         identity_status, join_method = "isin_mismatch", "symbol_only_rejected"
-    elif _normal_name(company_name) == _normal_name(stock["company_name"]):
-        identity_status, join_method = "verified", "symbol_and_company_name"
     else:
-        identity_status, join_method = "identity_unverified", "symbol_only_rejected"
+        identity_status, join_method = "identity_unverified", "dated_identity_evidence_required"
 
     result = {
         "record_id": str(master_row.get("recordId") or "").strip(),
