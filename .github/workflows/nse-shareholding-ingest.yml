@@ -246,8 +246,18 @@ jobs:
               "complete", "partial_identity_coverage", "partial_xbrl_coverage"
           }
           assert manifest["current_universe_count"] >= 480
-          assert manifest["identity_crosswalk"]["candidate_count"] == 146
-          assert manifest["identity_crosswalk"]["verified_count"] >= 143
+          with (root / "data/audits/shareholding_isin_mismatch_candidates_2026-09-30.csv").open(newline="", encoding="utf-8") as handle:
+              mismatch_candidates = list(csv.DictReader(handle))
+          with (root / "data/audits/shareholding_missing_isin_candidates_2026-09-30.csv").open(newline="", encoding="utf-8") as handle:
+              missing_isin_candidates = list(csv.DictReader(handle))
+          expected_identity_candidates = len(mismatch_candidates) + len(missing_isin_candidates)
+          expected_symbols = [row["symbol"] for row in mismatch_candidates + missing_isin_candidates]
+          assert len(set(expected_symbols)) == expected_identity_candidates
+          crosswalk = manifest["identity_crosswalk"]
+          assert crosswalk["reporting_date"] == "2026-09-30"
+          assert crosswalk["candidate_count"] == expected_identity_candidates
+          assert crosswalk["verified_count"] == expected_identity_candidates
+          assert crosswalk["unresolved_count"] == 0
           assert manifest["current_tradable_universe_count"] == 500
           assert manifest["index_placeholder_count"] == 1
           assert manifest["latest_quarter_coverage_pct"] == 98.8
