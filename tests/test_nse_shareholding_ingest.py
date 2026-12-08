@@ -126,12 +126,12 @@ def test_ingests_fpi_categories_and_selects_latest_revision(tmp_path, monkeypatc
     result = module.ingest(tmp_path)
 
     assert result["status"] == "partial_identity_coverage"
-    assert result["eligible_filing_count"] == 3
-    assert result["fetched_filing_count"] == 3
+    assert result["eligible_filing_count"] == 2
+    assert result["fetched_filing_count"] == 2
     assert result["fetch_error_count"] == 0
     assert result["identity_status_counts"]["not_found_in_current_master"] == 498
-    assert result["latest_quarter_parsed_count"] == 2
-    assert result["latest_quarter_coverage_pct"] == 0.4
+    assert result["latest_quarter_parsed_count"] == 1
+    assert result["latest_quarter_coverage_pct"] == 0.2
 
     ownership_path = tmp_path / result["ownership_current_path"]
     with ownership_path.open(newline="", encoding="utf-8") as handle:
@@ -145,12 +145,13 @@ def test_ingests_fpi_categories_and_selects_latest_revision(tmp_path, monkeypatc
     assert rows["ABC"]["fpi_reconciliation_status"] == "matched"
     assert rows["ABC"]["overseas_depositories_shares"] == "0"
     assert rows["ABC"]["foreign_direct_investment_shares"] == "0"
-    assert rows["XYZ"]["identity_join_method"] == "symbol_and_company_name"
-    assert rows["XYZ"]["filing_status"] == "parsed"
+    assert rows["XYZ"]["identity_join_method"] == "dated_identity_evidence_required"
+    assert rows["XYZ"]["identity_status"] == "identity_unverified"
+    assert rows["XYZ"]["filing_status"] == "identity_unverified"
     assert rows["DEF"]["identity_status"] == "isin_mismatch"
     assert rows["DEF"]["filing_status"] == "isin_mismatch"
-    assert len(list((tmp_path / "data/snapshots/shareholding_filings").glob("filing_*.json"))) == 3
-    assert len(list((tmp_path / "data/raw/shareholding/xbrl").glob("*.xml"))) == 3
+    assert len(list((tmp_path / "data/snapshots/shareholding_filings").glob("filing_*.json"))) == 2
+    assert len(list((tmp_path / "data/raw/shareholding/xbrl").glob("*.xml"))) == 2
 
 
 def test_reuses_immutable_filing_snapshots_without_refetching_xbrl(tmp_path, monkeypatch):
@@ -175,7 +176,7 @@ def test_reuses_immutable_filing_snapshots_without_refetching_xbrl(tmp_path, mon
 
     assert first["master_snapshot_path"] == first_snapshot
     assert second["fetched_filing_count"] == 0
-    assert second["reused_filing_count"] == 3
+    assert second["reused_filing_count"] == 2
     assert xbrl_calls == []
     assert second["ownership_snapshot_path"] == first["ownership_snapshot_path"]
 
@@ -342,3 +343,38 @@ def test_zero_price_index_placeholder_is_not_reported_as_missing_filing():
     assert placeholder["tradability_status"] == "non_tradable_zero_price"
     assert placeholder["fpi_scoring_eligible"] == "false"
     assert placeholder["universe_exclusion_reason"] == "Non-tradable zero-price index placeholder"
+
+
+def test_missing_master_isin_requires_dated_exchange_identity_evidence():
+    master = _master_row(
+        "201", "XYZ", "XYZ Limited", None,
+        "08-OCT-2026 17:00:00", "N", "https://nsearchives.nseindia.com/corporate/xbrl/xyz.xml",
+    )
+    identity = module._metadata(master, {
+        "symbol": "XYZ", "company_name": "XYZ Limited", "isin": "INE000B01001",
+    })
+    assert identity["identity_status"] == "identity_unverified"
+    assert identity["identity_join_method"] == "dated_identity_evidence_required"
+
+
+def test_missing_master_isin_with_wrong_reporting_date_cannot_use_name_fallback():
+    evidence = {
+        "reporting_date": "2026-09-30",
+        "master_record_id": "201",
+        "master_xbrl_url": "https://nsearchives.nseindia.com/corporate/xbrl/xyz.xml",
+        "universe_isin": "INE000B01001",
+        "bse_isin": "INE000B01001",
+        "bse_crosswalk_status": "verified_exact_dated_bse_symbol_isin_match",
+        "xbrl_sha256": "b" * 64,
+        "bse_bhavcopy_sha256": "a" * 64,
+    }
+    master = _master_row(
+        "201", "XYZ", "XYZ Limited", None,
+        "08-OCT-2026 17:00:00", "N", evidence["master_xbrl_url"],
+    )
+    master["date"] = "31-DEC-2026"
+    identity = module._metadata(master, {
+        "symbol": "XYZ", "company_name": "XYZ Limited", "isin": "INE000B01001",
+    }, evidence)
+    assert identity["identity_status"] == "identity_unverified"
+    assert identity["identity_join_method"] == "dated_bse_crosswalk_rejected"
