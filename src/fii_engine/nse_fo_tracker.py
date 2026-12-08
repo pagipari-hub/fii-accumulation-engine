@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import json
 import re
+import time
 from datetime import date, datetime, timezone
 from zoneinfo import ZoneInfo
 from html.parser import HTMLParser
@@ -21,7 +22,7 @@ SOURCE_PAGE = (
     "https://www.nseindia.com/static/products-services/"
     "equity-derivatives-contract-information"
 )
-ARCHIVE_HOST = "nsearchives.nseindia.com"
+ARCHIVE_HOSTS = frozenset({"nsearchives.nseindia.com", "nsearchives.nseindia.in"})
 USER_AGENT = (
     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36"
@@ -72,7 +73,7 @@ def find_tracker_url(html: str, page_url: str = SOURCE_PAGE) -> str:
     parsed = urlparse(url)
     if (
         parsed.scheme != "https"
-        or parsed.hostname != ARCHIVE_HOST
+        or parsed.hostname not in ARCHIVE_HOSTS
         or not parsed.path.lower().endswith(".xlsx")
         or parsed.query
         or parsed.fragment
@@ -226,16 +227,42 @@ def _get(url: str, referer: str, accept: str, timeout: int = 45) -> bytes:
         raise RuntimeError(f"NSE request failed for {url}: {exc}") from exc
 
 
+
+def _get_tracker_workbook(
+    tracker_url: str,
+    referer: str,
+    attempts: int = 3,
+    retry_delay_seconds: float = 2.0,
+) -> tuple[bytes, str | None]:
+    """Retry transient NSE service pages without treating HTML as a workbook."""
+    if attempts < 1:
+        raise ValueError("tracker download attempts must be at least one")
+    last_payload = b""
+    last_error: Exception | None = None
+    for attempt in range(attempts):
+        try:
+            payload = _get(
+                tracker_url,
+                referer,
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,*/*",
+            )
+        except RuntimeError as exc:
+            last_error = exc
+        else:
+            if payload.startswith(b"PK"):
+                return payload, None
+            last_payload = payload
+            last_error = ValueError("NSE tracker endpoint returned non-XLSX content")
+        if attempt + 1 < attempts:
+            time.sleep(retry_delay_seconds * (attempt + 1))
+    return last_payload, str(last_error or "NSE tracker download failed")
+
 def capture(output_dir: Path = Path("artifacts/nse-fo-tracker"), repo_root: Path | None = None) -> dict:
     page = _get(SOURCE_PAGE, "https://www.nseindia.com/", "text/html,*/*")
     tracker_url = find_tracker_url(page.decode("utf-8", errors="replace"))
-    payload = _get(
-        tracker_url,
-        SOURCE_PAGE,
-        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,*/*",
-    )
+    payload, download_error = _get_tracker_workbook(tracker_url, SOURCE_PAGE)
     if not payload:
-        raise ValueError("NSE F&O tracker download is empty")
+        raise ValueError(download_error or "NSE F&O tracker download is empty")
     digest = hashlib.sha256(payload).hexdigest()
     raw_dir = output_dir / "raw"
     raw_dir.mkdir(parents=True, exist_ok=True)
