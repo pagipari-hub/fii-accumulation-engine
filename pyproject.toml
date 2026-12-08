@@ -11,6 +11,9 @@ requires-python = ">=3.11"
 license = { text = "Proprietary research project" }
 dependencies = ["pypdf>=5.0,<7"]
 
+[project.scripts]
+fii-quarterly-ownership-compare = "fii_engine.quarterly_ownership_comparison:main"
+
 [project.optional-dependencies]
 market-data = ["pandas>=2.2", "yfinance>=0.2.66,<1"]
 dev = ["pytest>=8.0", "ruff>=0.6", "openpyxl>=3.1", "xlrd>=2.0.1"]
