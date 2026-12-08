@@ -90,7 +90,19 @@ jobs:
           assert manifest["status"] == "complete"
           assert manifest["stock_count"] == 501
           assert len(rows) == 501
-          assert manifest["ownership_parsed_verified_count"] == 494
+          ownership_source = json.loads(Path(
+              "data/raw/shareholding/current_manifest.json"
+          ).read_text(encoding="utf-8"))
+          expected_ownership_parsed = ownership_source["latest_quarter_parsed_count"]
+          expected_tradable_count = ownership_source["current_tradable_universe_count"]
+          expected_universe_count = ownership_source["current_universe_count"]
+          assert manifest["ownership_parsed_verified_count"] == expected_ownership_parsed
+          assert manifest["ownership_coverage_pct"] == round(
+              100 * expected_ownership_parsed / expected_tradable_count, 1
+          )
+          assert manifest["ownership_index_row_coverage_pct"] == round(
+              100 * expected_ownership_parsed / expected_universe_count, 1
+          )
           assert manifest["issuer_fallback_verified_count"] == 2
           assert manifest["reit_unitholding_verified_count"] == 3
           assert manifest["ownership_evidence_coverage_count"] == 499
