@@ -147,7 +147,7 @@ def _cm_mii_record(current_date: str) -> dict:
     }
 
 
-def _extract_cm_mii_gzip(payload: bytes, expected_filename: str) -> bytes:
+def _extract_mii_gzip(payload: bytes, expected_filename: str) -> bytes:
     if payload.startswith(b"PK\x03\x04"):
         try:
             with zipfile.ZipFile(io.BytesIO(payload)) as archive:
@@ -209,7 +209,7 @@ def _download_cm_mii_from_official_api(
                 referer=CM_REPORT_PAGE,
                 accept="application/octet-stream,application/zip,*/*",
             )
-            payload = _extract_cm_mii_gzip(payload, record["filename"])
+            payload = _extract_mii_gzip(payload, record["filename"])
         except RuntimeError as exc:
             errors.append(f"{report_date}: {exc}")
             continue
@@ -218,6 +218,64 @@ def _download_cm_mii_from_official_api(
         return record, payload
     raise RuntimeError(
         "NSE CM MII master unavailable for current and previous catalogue dates: "
+        + " | ".join(errors)
+    )
+
+
+def _fo_mii_record(current_date: str) -> dict:
+    try:
+        trade_day = datetime.strptime(current_date, "%d-%b-%Y").date()
+    except ValueError as exc:
+        raise ValueError(f"invalid NSE FO catalogue date: {current_date!r}") from exc
+    return {
+        "dataset": "nse_fo_contract_master",
+        "display_name": "F&O-MII - Contract File (.gz) (NSE Exclusive contract)",
+        "file_key": "NSE-FO-CONTRACT-CSV",
+        "filename": f"NSE_FO_contract_{trade_day:%d%m%Y}.csv.gz",
+        "trading_date": current_date,
+        "download_url": "",
+        "file_size_reported": None,
+        "file_position": None,
+        "file_hash_key": None,
+    }
+
+
+def _download_fo_mii_from_official_api(
+    current_date: str, previous_date: str | None = None
+) -> tuple[dict, bytes]:
+    archives = [{
+        "name": "F&O-MII - Contract File (.gz) (NSE Exclusive contract)",
+        "type": "archives",
+        "category": "derivatives",
+        "section": "equity",
+    }]
+    encoded_archives = quote(json.dumps(archives, separators=(",", ":")), safe="")
+    candidate_dates = [current_date]
+    if previous_date and previous_date != current_date:
+        candidate_dates.append(previous_date)
+    errors = []
+    for report_date in candidate_dates:
+        record = _fo_mii_record(report_date)
+        api_url = (
+            BASE_URL + "/api/reports?archives=" + encoded_archives
+            + "&date=" + quote(report_date, safe="")
+            + "&type=Equity&mode=single"
+        )
+        try:
+            payload = _get(
+                api_url,
+                referer=FO_REPORT_PAGE,
+                accept="application/octet-stream,application/zip,*/*",
+            )
+            payload = _extract_mii_gzip(payload, record["filename"])
+        except RuntimeError as exc:
+            errors.append(f"{report_date}: {exc}")
+            continue
+        record["download_url"] = api_url
+        record["file_size_reported"] = len(payload)
+        return record, payload
+    raise RuntimeError(
+        "NSE FO MII contract master unavailable for current and previous catalogue dates: "
         + " | ".join(errors)
     )
 
@@ -491,9 +549,11 @@ def ingest(output_dir: Path = Path("artifacts/nse-reference")) -> dict:
     cm_record, cm_payload = _download_cm_mii_from_official_api(
         cm_catalog["currentDate"], cm_catalog.get("previousDate")
     )
-    fo_record = select_fo_contract_master(fo_catalog)
+    fo_record, fo_payload = _download_fo_mii_from_official_api(
+        fo_catalog["currentDate"], fo_catalog.get("previousDate")
+    )
     cm_capture = _capture(cm_record, CM_REPORT_PAGE, output_dir, payload=cm_payload)
-    fo_capture = _capture(fo_record, FO_REPORT_PAGE, output_dir)
+    fo_capture = _capture(fo_record, FO_REPORT_PAGE, output_dir, payload=fo_payload)
     cm_expanded = gzip.decompress(
         (output_dir / "raw" / cm_capture["raw_artifact_path"].split("/")[-1]).read_bytes()
     )
