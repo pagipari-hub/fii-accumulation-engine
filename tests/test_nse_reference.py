@@ -1,7 +1,13 @@
+import gzip
+import io
+import zipfile
+
 from fii_engine.nse_reference import (
     parse_catalog,
     inspect_cm_quality,
     inspect_fo_quality,
+    _cm_mii_record,
+    _extract_cm_mii_gzip,
     select_cm_security_master,
     select_cm_security_master_from_page,
     select_fo_contract_master,
@@ -100,6 +106,21 @@ def test_selects_nse_listed_cm_master_from_official_all_reports_anchor():
     assert selected["filename"] == "NSE_CM_security_22122026.csv.gz"
     assert selected["trading_date"] == "22-Dec-2026"
     assert selected["download_url"].endswith("/NSE_CM_security_22122026.csv.gz")
+
+
+def test_cm_mii_record_uses_catalogue_date_for_exact_archive_name():
+    record = _cm_mii_record("22-Dec-2026")
+    assert record["filename"] == "NSE_CM_security_22122026.csv.gz"
+    assert record["dataset"] == "nse_cm_security_master"
+
+
+def test_extract_cm_mii_gzip_from_official_api_zip():
+    filename = "NSE_CM_security_22122026.csv.gz"
+    gzip_payload = gzip.compress(b"SYMBOL,ISIN\nABC,INE000A01001\n")
+    archive_buffer = io.BytesIO()
+    with zipfile.ZipFile(archive_buffer, "w", zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr(filename, gzip_payload)
+    assert _extract_cm_mii_gzip(archive_buffer.getvalue(), filename) == gzip_payload
 
 
 def test_cm_security_master_rejects_missing_or_ambiguous_source():

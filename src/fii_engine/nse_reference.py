@@ -9,8 +9,10 @@ from __future__ import annotations
 import argparse
 import gzip
 import hashlib
+import io
 import json
 import re
+import zipfile
 from datetime import datetime, timezone
 from html import unescape
 from html.parser import HTMLParser
@@ -124,6 +126,83 @@ class _AnchorParser(HTMLParser):
             self.links.append((" ".join(self._text).strip(), self._href))
             self._href = None
             self._text = []
+
+
+def _cm_mii_record(current_date: str) -> dict:
+    try:
+        trade_day = datetime.strptime(current_date, "%d-%b-%Y").date()
+    except ValueError as exc:
+        raise ValueError(f"invalid NSE CM catalogue date: {current_date!r}") from exc
+    filename = f"NSE_CM_security_{trade_day:%d%m%Y}.csv.gz"
+    return {
+        "dataset": "nse_cm_security_master",
+        "display_name": "CM - MII - Security File (.gz) (NSE Listed securities)",
+        "file_key": "CM-MII-SECURITY-CSV",
+        "filename": filename,
+        "trading_date": current_date,
+        "download_url": "",
+        "file_size_reported": None,
+        "file_position": None,
+        "file_hash_key": None,
+    }
+
+
+def _extract_cm_mii_gzip(payload: bytes, expected_filename: str) -> bytes:
+    if payload.startswith(b"PK\x03\x04"):
+        try:
+            with zipfile.ZipFile(io.BytesIO(payload)) as archive:
+                matches = [
+                    name for name in archive.namelist()
+                    if Path(name).name == expected_filename
+                ]
+                if len(matches) != 1:
+                    raise ValueError(
+                        f"NSE MII API ZIP must contain exactly one {expected_filename}; "
+                        f"found {len(matches)}"
+                    )
+                payload = archive.read(matches[0])
+        except zipfile.BadZipFile as exc:
+            raise ValueError("NSE MII API returned an invalid ZIP archive") from exc
+    if not payload.startswith(b"\x1f\x8b"):
+        try:
+            error = json.loads(payload.decode("utf-8-sig"))
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            error = None
+        if isinstance(error, dict):
+            raise RuntimeError(f"NSE MII download API error: {error}")
+        raise ValueError("NSE MII download API did not return a gzip file or ZIP containing it")
+    try:
+        expanded = gzip.decompress(payload)
+    except OSError as exc:
+        raise ValueError("NSE MII download API returned invalid gzip data") from exc
+    if not expanded:
+        raise ValueError("NSE MII download API returned an empty security master")
+    return payload
+
+
+def _download_cm_mii_from_official_api(current_date: str) -> tuple[dict, bytes]:
+    record = _cm_mii_record(current_date)
+    archives = [{
+        "name": record["display_name"],
+        "type": "daily-reports",
+        "category": "capital-market",
+        "section": "equities",
+    }]
+    api_url = BASE_URL + "/api/reports?" + urlencode({
+        "archives": json.dumps(archives, separators=(",", ":")),
+        "date": current_date,
+        "type": "Equities",
+        "mode": "single",
+    })
+    payload = _get(
+        api_url,
+        referer=CM_REPORT_PAGE,
+        accept="application/octet-stream,application/zip,*/*",
+    )
+    payload = _extract_cm_mii_gzip(payload, record["filename"])
+    record["download_url"] = api_url
+    record["file_size_reported"] = len(payload)
+    return record, payload
 
 
 def select_cm_security_master_from_page(payload: bytes, current_date: str) -> dict:
@@ -318,12 +397,15 @@ def inspect_fo_quality(expanded: bytes, trading_date: str) -> dict:
     }
 
 
-def _capture(record: dict, page_url: str, output_dir: Path) -> dict:
-    payload = _get(
-        record["download_url"],
-        referer=page_url,
-        accept="application/gzip,application/octet-stream,*/*",
-    )
+def _capture(
+    record: dict, page_url: str, output_dir: Path, payload: bytes | None = None
+) -> dict:
+    if payload is None:
+        payload = _get(
+            record["download_url"],
+            referer=page_url,
+            accept="application/gzip,application/octet-stream,*/*",
+        )
     if not payload:
         raise ValueError(f"{record['dataset']}: downloaded empty file")
     try:
@@ -387,11 +469,11 @@ def ingest(output_dir: Path = Path("artifacts/nse-reference")) -> dict:
     cm_catalog = parse_catalog(_get(cm_url, CM_REPORT_PAGE, "application/json,*/*"))
     fo_catalog = parse_catalog(_get(fo_url, FO_REPORT_PAGE, "application/json,*/*"))
 
-    # NSE's own circular places the CM MII security file on /all-reports,
-    # outside the /api/daily-reports?key=CM CurrentDay list.
-    cm_record = select_cm_security_master_from_page(cm_page, cm_catalog["currentDate"])
+    # NSE's All Reports page delegates this download to SingledownloadReports
+    # and /api/reports; it is not present in /api/daily-reports?key=CM.
+    cm_record, cm_payload = _download_cm_mii_from_official_api(cm_catalog["currentDate"])
     fo_record = select_fo_contract_master(fo_catalog)
-    cm_capture = _capture(cm_record, CM_REPORT_PAGE, output_dir)
+    cm_capture = _capture(cm_record, CM_REPORT_PAGE, output_dir, payload=cm_payload)
     fo_capture = _capture(fo_record, FO_REPORT_PAGE, output_dir)
     cm_expanded = gzip.decompress(
         (output_dir / "raw" / cm_capture["raw_artifact_path"].split("/")[-1]).read_bytes()
