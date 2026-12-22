@@ -22,10 +22,13 @@ from urllib.parse import quote, urlencode, urljoin, urlparse
 from urllib.request import HTTPCookieProcessor, Request, build_opener
 from http.cookiejar import CookieJar
 
-BASE_URL = "https://www.nseindia.in"
+BASE_URL = "https://www.nseindia.com"
 CM_REPORT_PAGE = f"{BASE_URL}/all-reports"
 FO_REPORT_PAGE = f"{BASE_URL}/all-reports-derivatives"
 REPORT_API = f"{BASE_URL}/api/daily-reports"
+MII_BASE_URL = "https://www.nseindia.in"
+MII_CM_REPORT_PAGE = f"{MII_BASE_URL}/all-reports"
+MII_FO_REPORT_PAGE = f"{MII_BASE_URL}/all-reports-derivatives"
 ARCHIVE_HOSTS = frozenset({"nsearchives.nseindia.com", "nsearchives.nseindia.in"})
 USER_AGENT = (
     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
@@ -199,14 +202,14 @@ def _download_cm_mii_from_official_api(
     for report_date in candidate_dates:
         record = _cm_mii_record(report_date)
         api_url = (
-            BASE_URL + "/api/reports?archives=" + encoded_archives
+            MII_BASE_URL + "/api/reports?archives=" + encoded_archives
             + "&date=" + quote(report_date, safe="")
             + "&type=Equities&mode=single"
         )
         try:
             payload = _get(
                 api_url,
-                referer=CM_REPORT_PAGE,
+                referer=MII_CM_REPORT_PAGE,
                 accept="application/octet-stream,application/zip,*/*",
             )
             payload = _extract_mii_gzip(payload, record["filename"])
@@ -257,14 +260,14 @@ def _download_fo_mii_from_official_api(
     for report_date in candidate_dates:
         record = _fo_mii_record(report_date)
         api_url = (
-            BASE_URL + "/api/reports?archives=" + encoded_archives
+            MII_BASE_URL + "/api/reports?archives=" + encoded_archives
             + "&date=" + quote(report_date, safe="")
             + "&type=Equity&mode=single"
         )
         try:
             payload = _get(
                 api_url,
-                referer=FO_REPORT_PAGE,
+                referer=MII_FO_REPORT_PAGE,
                 accept="application/octet-stream,application/zip,*/*",
             )
             payload = _extract_mii_gzip(payload, record["filename"])
@@ -523,21 +526,17 @@ def ingest(output_dir: Path = Path("artifacts/nse-reference")) -> dict:
     (raw_dir / "cm_all_reports.html").write_bytes(cm_page)
     fo_page = _get(FO_REPORT_PAGE, referer=CM_REPORT_PAGE, accept="text/html,*/*")
     (raw_dir / "fo_all_reports.html").write_bytes(fo_page)
-    # The MII download anchors are JS-driven (href="#"); preserve their client script
-    # so the official download endpoint can be identified without guessing.
-    for script_name, script_path in (
-        ("all_reports.js", "/dist/js/sections/all-reports.js?v=04122026"),
-        ("nse_min.js", "/assets/js/nse-min.js?v=04122026"),
-        ("blinkui.js", "/dist/js/blinkui/src/blinkui.js?v=04122026"),
-        ("quick_links.js", "/dist/js/components/quick-links.js?v=04122026"),
-        ("common.js", "/dist/js/static/public/assets/js/common.js?v=04122026"),
+    # NSE's current MII download API is hosted on the .in origin. Bootstrap it
+    # best-effort; the legacy .com report catalogue remains the date source.
+    for mii_page, referer in (
+        (MII_CM_REPORT_PAGE, MII_BASE_URL + "/"),
+        (MII_FO_REPORT_PAGE, MII_CM_REPORT_PAGE),
     ):
         try:
-            script_url = urljoin(CM_REPORT_PAGE, script_path)
-            script_payload = _get(script_url, referer=CM_REPORT_PAGE, accept="application/javascript,*/*")
-            (raw_dir / f"nse_{script_name}").write_bytes(script_payload)
+            page_payload = _get(mii_page, referer=referer, accept="text/html,*/*")
+            (raw_dir / ("mii_cm_all_reports.html" if mii_page == MII_CM_REPORT_PAGE else "mii_fo_all_reports.html")).write_bytes(page_payload)
         except Exception as exc:
-            (raw_dir / f"nse_{script_name}_fetch_error.txt").write_text(str(exc), encoding="utf-8")
+            (raw_dir / ("mii_cm_page_error.txt" if mii_page == MII_CM_REPORT_PAGE else "mii_fo_page_error.txt")).write_text(str(exc), encoding="utf-8")
 
     cm_url = REPORT_API + "?" + urlencode({"key": "CM"})
     fo_url = REPORT_API + "?" + urlencode({"key": "FO"})
