@@ -488,7 +488,9 @@ def ingest(output_dir: Path = Path("artifacts/nse-reference")) -> dict:
 
     # NSE's All Reports page delegates this download to SingledownloadReports
     # and /api/reports; it is not present in /api/daily-reports?key=CM.
-    cm_record, cm_payload = _download_cm_mii_from_official_api(\n        cm_catalog["currentDate"], cm_catalog.get("previousDate")\n    )
+    cm_record, cm_payload = _download_cm_mii_from_official_api(
+        cm_catalog["currentDate"], cm_catalog.get("previousDate")
+    )
     fo_record = select_fo_contract_master(fo_catalog)
     cm_capture = _capture(cm_record, CM_REPORT_PAGE, output_dir, payload=cm_payload)
     fo_capture = _capture(fo_record, FO_REPORT_PAGE, output_dir)
