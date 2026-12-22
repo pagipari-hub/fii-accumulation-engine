@@ -68,14 +68,14 @@ def _catalogue():
             {
                 "displayName": "CM-UDiFF Common Bhavcopy Final (zip)",
                 "fileActlName": "BhavCopy_NSE_CM_0_0_0_20261106_F_0000.csv.zip",
-                "filePath": "https://nsearchives.nseindia.com/content/cm",
+                "filePath": "https://nsearchives.nseindia.in/content/cm",
                 "tradingDate": "06-Nov-2026",
                 "fileSize": "1000",
             },
             {
                 "displayName": "Full Bhavcopy and Security Deliverable data",
                 "fileActlName": "sec_bhavdata_full_06112026.csv",
-                "filePath": "https://nsearchives.nseindia.com/products/content",
+                "filePath": "https://nsearchives.nseindia.in/products/content",
                 "tradingDate": "06-Nov-2026",
                 "fileSize": "1000",
             },
