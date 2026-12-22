@@ -20,6 +20,7 @@ from zoneinfo import ZoneInfo
 LETTERS = tuple("ABCDEFGHIJKLMNOPQRSTUVWXYZ")
 REGISTRY_URL = "https://www.cdslindia.com/Publications/RegForeignInstInvstr.aspx?indexname={letter}"
 REGISTRY_FALLBACK_URL = "https://www.cdslindia.com/publications/RegForeignInstInvstr.aspx/RegForeignInstInvstr.aspx?indexname={letter}"
+REGISTRY_FALLBACK_URL_2 = "https://cdslindia.com/Publications/RegForeignInstInvstr.aspx?indexname={letter}"
 PARSER_VERSION = 1
 MIN_EXPECTED_RECORDS = 10_000
 USER_AGENT = (
@@ -222,11 +223,15 @@ def collect(
     retrieved_date_ist = retrieved_at.astimezone(ZoneInfo("Asia/Kolkata")).date().isoformat()
     opener = build_opener(HTTPCookieProcessor(CookieJar()))
     # Establish a first-party session before requesting the alphabetic directory.
-    try:
-        _fetch(opener, "https://www.cdslindia.com/")
-    except Exception:
-        # The directory request below remains authoritative; session bootstrap is best-effort.
-        pass
+    for bootstrap_url in (
+        "https://www.cdslindia.com/",
+        "https://www.cdslindia.com/Publications/RegForeignInstInvstr.aspx",
+    ):
+        try:
+            _fetch(opener, bootstrap_url)
+        except Exception:
+            # The directory request below remains authoritative; session bootstrap is best-effort.
+            pass
     all_records = []
     page_results = []
 
@@ -237,7 +242,7 @@ def collect(
             payload = b""
             content_type = ""
             parsed = {"records": [], "table_count": 0, "skipped_table_count": 0}
-            attempted_urls = [url, REGISTRY_FALLBACK_URL.format(letter=letter)]
+            attempted_urls = [url, REGISTRY_FALLBACK_URL.format(letter=letter), REGISTRY_FALLBACK_URL_2.format(letter=letter)]
             last_error = None
             for candidate_url in attempted_urls:
                 try:
@@ -248,6 +253,10 @@ def collect(
                         payload, content_type, parsed = candidate_payload, candidate_type, candidate_parsed
                         break
                     last_error = "response contained no parsed CDSL registry records"
+                    failed_dir = output_dir / "failed_pages"
+                    failed_dir.mkdir(parents=True, exist_ok=True)
+                    candidate_index = attempted_urls.index(candidate_url) + 1
+                    (failed_dir / f"registry_{letter}_attempt_{candidate_index}.html").write_bytes(candidate_payload)
                 except Exception as exc:
                     last_error = str(exc)
             records = parsed["records"]
