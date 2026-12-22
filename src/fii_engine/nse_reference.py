@@ -13,9 +13,10 @@ import json
 import re
 from datetime import datetime, timezone
 from html import unescape
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode, urlparse
+from urllib.parse import urlencode, urljoin, urlparse
 from urllib.request import HTTPCookieProcessor, Request, build_opener
 from http.cookiejar import CookieJar
 
@@ -97,6 +98,78 @@ def _validate_report_record(record: dict, dataset: str, current_date: str) -> di
         "file_position": record.get("filePosition"),
         "file_hash_key": record.get("fileHashKey"),
     }
+
+
+class _AnchorParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.links: list[tuple[str, str]] = []
+        self._href: str | None = None
+        self._text: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs) -> None:
+        if tag == "a":
+            values = dict(attrs)
+            self._href = values.get("href")
+            self._text = []
+
+    def handle_data(self, data: str) -> None:
+        if self._href is not None:
+            value = " ".join(data.split())
+            if value:
+                self._text.append(value)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "a" and self._href is not None:
+            self.links.append((" ".join(self._text).strip(), self._href))
+            self._href = None
+            self._text = []
+
+
+def select_cm_security_master_from_page(payload: bytes, current_date: str) -> dict:
+    """Select the NSE-listed CM MII master from the official all-reports page."""
+    parser = _AnchorParser()
+    parser.feed(payload.decode("utf-8", errors="replace"))
+    matches = []
+    observed = []
+    for display_name, href in parser.links:
+        label = _clean_text(display_name)
+        lowered = label.casefold()
+        if "mii" not in lowered or "security file" not in lowered:
+            continue
+        observed.append({"display_name": label, "href": href})
+        if "nse listed" not in lowered or ("bse" in lowered and "exclusive" in lowered):
+            continue
+        download_url = urljoin(CM_REPORT_PAGE, href)
+        parsed = urlparse(download_url)
+        filename = Path(parsed.path).name
+        match = re.fullmatch(r"NSE_CM_security_(\d{8})\.csv\.gz", filename, re.IGNORECASE)
+        if not match:
+            continue
+        try:
+            file_date = datetime.strptime(match.group(1), "%d%m%Y").date()
+            expected_date = datetime.strptime(current_date, "%d-%b-%Y").date()
+        except ValueError:
+            continue
+        if file_date != expected_date:
+            continue
+        matches.append({
+            "fileKey": "CM-MII-SECURITY-CSV",
+            "fileActlName": filename,
+            "filePath": download_url.rsplit("/", 1)[0] + "/",
+            "tradingDate": current_date,
+            "displayName": label,
+            "_download_url": download_url,
+        })
+    if len(matches) != 1:
+        raise ValueError(
+            "expected exactly one current NSE-listed CM MII master link on /all-reports; "
+            f"found {len(matches)}; observed_mii_links={json.dumps(observed[:20], ensure_ascii=False)}"
+        )
+    record = matches[0]
+    selected = _validate_report_record(record, "nse_cm_security_master", current_date)
+    selected["download_url"] = record["_download_url"]
+    return selected
 
 
 def select_cm_security_master(catalog: dict) -> dict:
@@ -286,7 +359,7 @@ def _capture(record: dict, page_url: str, output_dir: Path) -> dict:
 
 def ingest(output_dir: Path = Path("artifacts/nse-reference")) -> dict:
     # Load both official report pages first to establish the same-origin session.
-    _get(CM_REPORT_PAGE, referer=BASE_URL + "/", accept="text/html,*/*")
+    cm_page = _get(CM_REPORT_PAGE, referer=BASE_URL + "/", accept="text/html,*/*")
     _get(FO_REPORT_PAGE, referer=CM_REPORT_PAGE, accept="text/html,*/*")
 
     cm_url = REPORT_API + "?" + urlencode({"key": "CM"})
@@ -294,7 +367,9 @@ def ingest(output_dir: Path = Path("artifacts/nse-reference")) -> dict:
     cm_catalog = parse_catalog(_get(cm_url, CM_REPORT_PAGE, "application/json,*/*"))
     fo_catalog = parse_catalog(_get(fo_url, FO_REPORT_PAGE, "application/json,*/*"))
 
-    cm_record = select_cm_security_master(cm_catalog)
+    # NSE's own circular places the CM MII security file on /all-reports,
+    # outside the /api/daily-reports?key=CM CurrentDay list.
+    cm_record = select_cm_security_master_from_page(cm_page, cm_catalog["currentDate"])
     fo_record = select_fo_contract_master(fo_catalog)
     cm_capture = _capture(cm_record, CM_REPORT_PAGE, output_dir)
     fo_capture = _capture(fo_record, FO_REPORT_PAGE, output_dir)
