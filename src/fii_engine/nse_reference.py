@@ -143,7 +143,7 @@ def select_cm_security_master_from_page(payload: bytes, current_date: str) -> di
         download_url = urljoin(CM_REPORT_PAGE, href)
         parsed = urlparse(download_url)
         filename = Path(parsed.path).name
-        match = re.fullmatch(r"NSE_CM_security_(\\d{8})\\.csv\\.gz", filename, re.IGNORECASE)
+        match = re.fullmatch(r"NSE_CM_security_(\d{8})\.csv\.gz", filename, re.IGNORECASE)
         if not match:
             continue
         try:
