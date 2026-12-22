@@ -371,6 +371,8 @@ def ingest(output_dir: Path = Path("artifacts/nse-reference")) -> dict:
     for script_name, script_path in (
         ("all_reports.js", "/dist/js/sections/all-reports.js?v=04122026"),
         ("nse_min.js", "/assets/js/nse-min.js?v=04122026"),
+        ("blinkui.js", "/dist/js/blinkui/src/blinkui.js?v=04122026"),
+        ("quick_links.js", "/dist/js/components/quick-links.js?v=04122026"),
         ("common.js", "/dist/js/static/public/assets/js/common.js?v=04122026"),
     ):
         try:
