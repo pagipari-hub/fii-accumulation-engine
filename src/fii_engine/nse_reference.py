@@ -366,6 +366,14 @@ def ingest(output_dir: Path = Path("artifacts/nse-reference")) -> dict:
     (raw_dir / "cm_all_reports.html").write_bytes(cm_page)
     fo_page = _get(FO_REPORT_PAGE, referer=CM_REPORT_PAGE, accept="text/html,*/*")
     (raw_dir / "fo_all_reports.html").write_bytes(fo_page)
+    # The MII download anchors are JS-driven (href="#"); preserve their client script
+    # so the official download endpoint can be identified without guessing.
+    script_url = urljoin(CM_REPORT_PAGE, "/dist/js/static/public/assets/js/common.js?v=04122026")
+    try:
+        script_payload = _get(script_url, referer=CM_REPORT_PAGE, accept="application/javascript,*/*")
+        (raw_dir / "nse_common.js").write_bytes(script_payload)
+    except Exception as exc:
+        (raw_dir / "nse_common_fetch_error.txt").write_text(str(exc), encoding="utf-8")
 
     cm_url = REPORT_API + "?" + urlencode({"key": "CM"})
     fo_url = REPORT_API + "?" + urlencode({"key": "FO"})
