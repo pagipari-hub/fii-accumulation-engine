@@ -22,7 +22,7 @@ from urllib.parse import urlencode, urljoin, urlparse
 from urllib.request import HTTPCookieProcessor, Request, build_opener
 from http.cookiejar import CookieJar
 
-BASE_URL = "https://www.nseindia.com"
+BASE_URL = "https://www.nseindia.in"
 CM_REPORT_PAGE = f"{BASE_URL}/all-reports"
 FO_REPORT_PAGE = f"{BASE_URL}/all-reports-derivatives"
 REPORT_API = f"{BASE_URL}/api/daily-reports"
