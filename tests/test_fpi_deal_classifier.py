@@ -249,7 +249,7 @@ def test_classifier_writes_auditable_outputs_and_deduplicates_cross_report(tmp_p
         "symbol": "ABC", "company_name": "ABC Limited", "industry": "Industrials",
         "series": "EQ", "isin": "INE000A01001",
     }]
-    for index in range(500):
+    for index in range(499):
         universe_rows.append({
             "symbol": "TEST" + str(index).zfill(3),
             "company_name": "Test Company " + str(index),
@@ -315,7 +315,7 @@ def test_classifier_writes_auditable_outputs_and_deduplicates_cross_report(tmp_p
     stock_csv = tmp_path / result["current_stock_summary_path"]
     with stock_csv.open(encoding="utf-8", newline="") as handle:
         stock_rows = list(csv.DictReader(handle))
-    assert len(stock_rows) == 501
+    assert len(stock_rows) == 500
     abc_summary = next(row for row in stock_rows if row["symbol"] == "ABC")
     no_deal_summary = next(row for row in stock_rows if row["symbol"] == "TEST000")
     assert abc_summary["current_registry_matched_fpi_client_buy_quantity"] == "100"
@@ -328,6 +328,6 @@ def test_classifier_writes_auditable_outputs_and_deduplicates_cross_report(tmp_p
     assert event_rows[0]["matched_universe_isin"] == "INE000A01001"
     assert event_rows[0]["universe_join_method"] == "symbol_and_company_name_exact_normalized"
     assert event_rows[0]["nifty500_snapshot_membership_status"] == "nifty500_symbol_company_name_exact_normalized_match"
-    assert result["universe_row_count"] == 501
+    assert result["universe_row_count"] == 500
     assert result["nifty500_snapshot_verified_event_count"] == 1
     assert result["universe_effective_date_status"] == "exact constituent effective date not supplied here"

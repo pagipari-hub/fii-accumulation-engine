@@ -1,5 +1,6 @@
 import csv
 import hashlib
+import json
 from pathlib import Path
 
 import pytest
@@ -145,6 +146,39 @@ def test_rejects_multiple_daily_snapshots_for_same_trade_date(tmp_path):
     temporary.rename(duplicate)
     with pytest.raises(ValueError, match="multiple immutable stock snapshots"):
         build_historical_features(tmp_path)
+
+
+def test_explicit_snapshot_override_selects_hash_verified_superseding_capture(tmp_path):
+    _build_history(tmp_path)
+    directory = tmp_path / "data/snapshots/daily_stock_features"
+    selected = next(directory.glob("daily_stock_features_2026-11-02_*.csv"))
+    with selected.open(newline="", encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    rows[0]["fno_status"] = "eligible"
+    rows[0]["futures_data_status"] = "observed"
+    superseded = directory / "placeholder.csv"
+    digest = _write_snapshot(superseded, rows)
+    superseded_path = directory / (
+        f"daily_stock_features_2026-11-02_{digest[:16]}.csv"
+    )
+    superseded.rename(superseded_path)
+
+    overrides = {
+        "2026-11-02": {
+            "selected_snapshot_path": selected.relative_to(tmp_path).as_posix(),
+            "selected_sha256": hashlib.sha256(selected.read_bytes()).hexdigest(),
+            "superseded_snapshot_path": superseded_path.relative_to(tmp_path).as_posix(),
+            "superseded_sha256": digest,
+            "reason": "Later capture has validated F&O fields; source hashes are pinned.",
+        }
+    }
+    (directory / "snapshot_overrides.json").write_text(
+        json.dumps(overrides), encoding="utf-8"
+    )
+
+    result = build_historical_features(tmp_path)
+    assert result["daily_stock_session_count"] == 5
+    assert result["as_of_trade_date"] == "2026-11-06"
 
 
 def test_rejects_fii_snapshot_hash_mismatch(tmp_path):
