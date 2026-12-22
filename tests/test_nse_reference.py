@@ -3,6 +3,7 @@ from fii_engine.nse_reference import (
     inspect_cm_quality,
     inspect_fo_quality,
     select_cm_security_master,
+    select_cm_security_master_from_page,
     select_fo_contract_master,
 )
 
@@ -81,6 +82,24 @@ def test_selects_nse_listed_cm_security_master_not_interop_variant():
     selected = select_cm_security_master(_catalog(interop, cm))
     assert selected["dataset"] == "nse_cm_security_master"
     assert "NSE Listed securities" in selected["display_name"]
+
+
+def test_selects_nse_listed_cm_master_from_official_all_reports_anchor():
+    page = b"""
+    <html><body>
+      <a href="https://nsearchives.nseindia.in/content/equities/NSE_CM_security_22122026.csv.gz">
+        CM - MII - Security File (.gz) (NSE Listed securities)
+      </a>
+      <a href="https://nsearchives.nseindia.in/content/equities/NSE_CM_security_22122026.csv.gz">
+        CM - MII - Security File (.gz) (NSE Listed and BSE Exclusive securities)
+      </a>
+    </body></html>
+    """
+    selected = select_cm_security_master_from_page(page, "22-Dec-2026")
+    assert selected["dataset"] == "nse_cm_security_master"
+    assert selected["filename"] == "NSE_CM_security_22122026.csv.gz"
+    assert selected["trading_date"] == "22-Dec-2026"
+    assert selected["download_url"].endswith("/NSE_CM_security_22122026.csv.gz")
 
 
 def test_cm_security_master_rejects_missing_or_ambiguous_source():
