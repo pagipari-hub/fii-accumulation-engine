@@ -3,8 +3,8 @@
   "parser_version": 1,
   "status": "complete",
   "lookback_calendar_days": 7,
-  "trade_date_window_start": "2026-12-14",
-  "trade_date_window_end": "2026-12-21",
+  "trade_date_window_start": "2026-12-15",
+  "trade_date_window_end": "2026-12-22",
   "registry_snapshot_date": "2026-12-18",
   "registry_snapshot_path": "data/snapshots/cdsl_fpi_registry/cdsl_fpi_registry_20261218_5bbf22dc25cd8ec1.csv",
   "registry_snapshot_sha256": "5bbf22dc25cd8ec1bb7d5821f735e8216c2351638098a83880e1821e9e84c8b7",
@@ -19,53 +19,35 @@
   "universe_source_page": "https://www.niftyindices.com/indices/equity/broad-based-indices/NIFTY-500",
   "universe_source_download_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty500list.csv",
   "universe_row_count": 500,
-  "nifty500_snapshot_verified_event_count": 88,
+  "nifty500_snapshot_verified_event_count": 81,
   "source_isin_supplied_event_count": 0,
   "universe_join_method_counts": {
-    "company_name_only_not_accepted": 944,
-    "symbol_and_company_name_exact_normalized": 88,
-    "symbol_only_not_accepted": 4
+    "company_name_only_not_accepted": 916,
+    "symbol_and_company_name_exact_normalized": 81,
+    "symbol_only_not_accepted": 12
   },
   "nifty500_snapshot_member_count": 500,
   "nifty500_snapshot_verified_fpi_client_event_count": 8,
   "nifty500_snapshot_verified_odi_issuer_event_count": 0,
-  "outside_or_unverified_universe_event_count": 948,
+  "outside_or_unverified_universe_event_count": 928,
   "stock_summary_row_count": 500,
-  "nifty500_symbols_with_verified_deal_events": 14,
-  "nifty500_symbols_with_unverified_deal_records": 1,
-  "nifty500_symbols_without_disclosed_deals": 485,
+  "nifty500_symbols_with_verified_deal_events": 11,
+  "nifty500_symbols_with_unverified_deal_records": 2,
+  "nifty500_symbols_without_disclosed_deals": 487,
   "nifty500_symbols_with_direct_fpi_client_events": 3,
-  "source_row_count": 1049,
-  "deduplicated_event_count": 1036,
-  "cross_report_duplicate_event_count": 13,
-  "current_registry_matched_fpi_client_event_count": 20,
+  "source_row_count": 1023,
+  "deduplicated_event_count": 1009,
+  "cross_report_duplicate_event_count": 14,
+  "current_registry_matched_fpi_client_event_count": 21,
   "current_registry_matched_odi_issuer_event_count": 0,
-  "ambiguous_registration_event_count": 6,
-  "unmatched_event_count": 1010,
-  "event_csv_sha256": "e8ba82560a1d87c51cca4b9cc4bdbd2a95ebde2ef798d34b52c54f4be158107d",
-  "stock_summary_csv_sha256": "44ce6eba0768f6cdd6f02bec9da648c341baa0cb8966f2ae87ab38458e3ed1af",
-  "event_snapshot_path": "data/snapshots/fpi_deal_attribution/fpi_deal_attribution_20261221_95e32138a1eb9255_events.csv",
-  "stock_summary_snapshot_path": "data/snapshots/fpi_deal_attribution/fpi_deal_attribution_20261221_95e32138a1eb9255_stocks.csv",
-  "snapshot_manifest_path": "data/snapshots/fpi_deal_attribution/fpi_deal_attribution_20261221_95e32138a1eb9255.json",
+  "ambiguous_registration_event_count": 4,
+  "unmatched_event_count": 984,
+  "event_csv_sha256": "f72d9ba0cb3511aabdda322c6bf6833e587f3a557153303dc84aa34575bc285e",
+  "stock_summary_csv_sha256": "366bc55cc12cf98a4bdda4b6a6ece34529fcc85bd142fd8abdbcd76b3def27ed",
+  "event_snapshot_path": "data/snapshots/fpi_deal_attribution/fpi_deal_attribution_20261222_0aaccb80595bb5d1_events.csv",
+  "stock_summary_snapshot_path": "data/snapshots/fpi_deal_attribution/fpi_deal_attribution_20261222_0aaccb80595bb5d1_stocks.csv",
+  "snapshot_manifest_path": "data/snapshots/fpi_deal_attribution/fpi_deal_attribution_20261222_0aaccb80595bb5d1.json",
   "source_deal_manifests": [
-    {
-      "manifest_path": "data/raw/bulk_block_deals/manifests/block_2026-12-14_72ccf4eec9469da4.json",
-      "manifest_sha256": "fad5f2cee03e0f1d2d524d5481de992380e5aba86f86c475500540731f648ac6",
-      "snapshot_path": "data/snapshots/bulk_block_deals/block_2026-12-14_a48b45c41a89eb58_p1.csv",
-      "snapshot_sha256": "a48b45c41a89eb5858166084ae422d3429a57b1013ef56aacde2b465f42da66b",
-      "deal_type": "block",
-      "trade_date": "2026-12-14",
-      "retrieved_at_utc": "2026-12-18T20:50:27Z"
-    },
-    {
-      "manifest_path": "data/raw/bulk_block_deals/manifests/bulk_2026-12-14_fa54adb8d5af1f27.json",
-      "manifest_sha256": "6fc36fbafa02622c4858398939dbd6b6b842d5dd5939cc489a8e703a1eb2279d",
-      "snapshot_path": "data/snapshots/bulk_block_deals/bulk_2026-12-14_833b6d53faf23388_p1.csv",
-      "snapshot_sha256": "833b6d53faf2338872b56aea2fc247f290be2be6f88f3bd2d820349600d9a867",
-      "deal_type": "bulk",
-      "trade_date": "2026-12-14",
-      "retrieved_at_utc": "2026-12-18T20:50:27Z"
-    },
     {
       "manifest_path": "data/raw/bulk_block_deals/manifests/bulk_2026-12-15_df8cca1ffb178f7d.json",
       "manifest_sha256": "b37209dab3aba6374e5fcf87c17bc87ce876fd91e0c04277a6521c174bf4ea42",
@@ -76,67 +58,85 @@
       "retrieved_at_utc": "2026-12-21T23:16:22Z"
     },
     {
-      "manifest_path": "data/raw/bulk_block_deals/manifests/block_2026-12-16_460dcc99b1fdc02c.json",
-      "manifest_sha256": "4dec2765925bf74c55ad3b8d6c07ad9fefeb408dffee72bf482f659398963207",
+      "manifest_path": "data/raw/bulk_block_deals/manifests/block_2026-12-16_8f405427305631f7.json",
+      "manifest_sha256": "0e947527533d3ad5c231a2f179574ee27649310ac2b1c3eb3170c0b6677f94f1",
       "snapshot_path": "data/snapshots/bulk_block_deals/block_2026-12-16_be6d51a44eda4e23_p1.csv",
       "snapshot_sha256": "be6d51a44eda4e234c5edbfd70913c8282bf5d031bbf5628a1d2345ce247646c",
       "deal_type": "block",
       "trade_date": "2026-12-16",
-      "retrieved_at_utc": "2026-12-21T23:16:22Z"
+      "retrieved_at_utc": "2026-12-22T21:42:15Z"
     },
     {
-      "manifest_path": "data/raw/bulk_block_deals/manifests/bulk_2026-12-16_c1fdbb5a3f54f912.json",
-      "manifest_sha256": "89c58c676717e00280b678c153968a87f49edbc08d3690ad149afe61c9b1e570",
+      "manifest_path": "data/raw/bulk_block_deals/manifests/bulk_2026-12-16_9b2ac649c0bf6db5.json",
+      "manifest_sha256": "a411170c6b23ec1274f208f7328c0c91d2bed8fadb094a8f7e3fbb46ad3fa04c",
       "snapshot_path": "data/snapshots/bulk_block_deals/bulk_2026-12-16_dce9fe023d89e9e3_p1.csv",
       "snapshot_sha256": "dce9fe023d89e9e3a45ccd1cc05f764274eba9e74e4aff1c611522ba00d9cebf",
       "deal_type": "bulk",
       "trade_date": "2026-12-16",
-      "retrieved_at_utc": "2026-12-21T23:16:22Z"
+      "retrieved_at_utc": "2026-12-22T21:42:15Z"
     },
     {
-      "manifest_path": "data/raw/bulk_block_deals/manifests/block_2026-12-17_76a754166f9db93e.json",
-      "manifest_sha256": "ceb1da01902f9f6bffedbd228924e2aa8bc90b8b358903f69ff4f6e0c9b9a49f",
+      "manifest_path": "data/raw/bulk_block_deals/manifests/block_2026-12-17_648de49d5285944f.json",
+      "manifest_sha256": "be3f9d1603f30865c87e3ff0847efcfbeaed4f8134b1f1dc2bd8e7d35ee171b9",
       "snapshot_path": "data/snapshots/bulk_block_deals/block_2026-12-17_b15e0096d68ca81e_p1.csv",
       "snapshot_sha256": "b15e0096d68ca81efb8a183c5532b6e5ff98801c0134f862ff41fd1f0e1d7eff",
       "deal_type": "block",
       "trade_date": "2026-12-17",
-      "retrieved_at_utc": "2026-12-21T23:16:22Z"
+      "retrieved_at_utc": "2026-12-22T21:42:15Z"
     },
     {
-      "manifest_path": "data/raw/bulk_block_deals/manifests/bulk_2026-12-17_c4fbde94015ed51f.json",
-      "manifest_sha256": "a4aa706803df9da5cc970cd7678071214475120784f7470f8d7e4da8cf221f3f",
+      "manifest_path": "data/raw/bulk_block_deals/manifests/bulk_2026-12-17_60bf5dd4a9a9a0dd.json",
+      "manifest_sha256": "e7cce737dc439bfcb0f1a42c6d4842f81084fddd895f059b6e45abb77312c05a",
       "snapshot_path": "data/snapshots/bulk_block_deals/bulk_2026-12-17_18f1b4f8bace0352_p1.csv",
       "snapshot_sha256": "18f1b4f8bace0352541aa7bc129e9110b82a8b111a78306df1bc17ea0f3fdf12",
       "deal_type": "bulk",
       "trade_date": "2026-12-17",
-      "retrieved_at_utc": "2026-12-21T23:16:22Z"
+      "retrieved_at_utc": "2026-12-22T21:42:15Z"
     },
     {
-      "manifest_path": "data/raw/bulk_block_deals/manifests/block_2026-12-18_9e2761786249546a.json",
-      "manifest_sha256": "53258047b967f4fd19cab1e10feb08d9a8191a436c2a79d180679b69aac5884b",
+      "manifest_path": "data/raw/bulk_block_deals/manifests/block_2026-12-18_62bff593754a0597.json",
+      "manifest_sha256": "09c84c085dd73c3886ea65937fea8c027ca4de65888eb2934cacf8505370c02c",
       "snapshot_path": "data/snapshots/bulk_block_deals/block_2026-12-18_4b6eaea753316f3e_p1.csv",
       "snapshot_sha256": "4b6eaea753316f3e8f685a1d7135175497966204ce7d679392f0f17b4459e6f3",
       "deal_type": "block",
       "trade_date": "2026-12-18",
-      "retrieved_at_utc": "2026-12-21T23:16:22Z"
+      "retrieved_at_utc": "2026-12-22T21:42:15Z"
     },
     {
-      "manifest_path": "data/raw/bulk_block_deals/manifests/bulk_2026-12-18_f48bcff03d6dbb4b.json",
-      "manifest_sha256": "e89fdb10db508ba2d0cecbcef25e0f7616fab0de2b345a9377dc571a8853a02f",
+      "manifest_path": "data/raw/bulk_block_deals/manifests/bulk_2026-12-18_5ffca4593aeaec4a.json",
+      "manifest_sha256": "a66e9fdc031e05126b23268d75f383faf136aef4fdce93478e2aea2f2ed6b661",
       "snapshot_path": "data/snapshots/bulk_block_deals/bulk_2026-12-18_63fb22a166ab851d_p1.csv",
       "snapshot_sha256": "63fb22a166ab851d5328c3ad746826d6a7210d70953081e5aaac171e14d6915a",
       "deal_type": "bulk",
       "trade_date": "2026-12-18",
-      "retrieved_at_utc": "2026-12-21T23:16:22Z"
+      "retrieved_at_utc": "2026-12-22T21:42:15Z"
     },
     {
-      "manifest_path": "data/raw/bulk_block_deals/manifests/bulk_2026-12-21_7b92dc519777fb83.json",
-      "manifest_sha256": "ce821d5fa36c4ca19a0ca9b0e228491edaec04bd2e7e0144bb597031e4bfac50",
+      "manifest_path": "data/raw/bulk_block_deals/manifests/bulk_2026-12-21_673b568aad83a59b.json",
+      "manifest_sha256": "141fb6f02b04286e7fb8ba92539bcbe6fc75882f1c577c945b57bee14be79dd6",
       "snapshot_path": "data/snapshots/bulk_block_deals/bulk_2026-12-21_9f5886ffae6ce4a6_p1.csv",
       "snapshot_sha256": "9f5886ffae6ce4a6b07afd1f8c5e2815b8b85a1808c451ff00eb5902f72d0e11",
       "deal_type": "bulk",
       "trade_date": "2026-12-21",
-      "retrieved_at_utc": "2026-12-21T23:16:22Z"
+      "retrieved_at_utc": "2026-12-22T21:42:15Z"
+    },
+    {
+      "manifest_path": "data/raw/bulk_block_deals/manifests/block_2026-12-22_b4aea89f17121ac5.json",
+      "manifest_sha256": "a502b9be34859e82d478a9aea6999440586754c1bf9cc875ac51ae36b20c57a1",
+      "snapshot_path": "data/snapshots/bulk_block_deals/block_2026-12-22_b8f57c96df9cc80d_p1.csv",
+      "snapshot_sha256": "b8f57c96df9cc80d1cf28450a4a4fe822736536dd36d3f1f0255082201a1b7f4",
+      "deal_type": "block",
+      "trade_date": "2026-12-22",
+      "retrieved_at_utc": "2026-12-22T21:42:15Z"
+    },
+    {
+      "manifest_path": "data/raw/bulk_block_deals/manifests/bulk_2026-12-22_6fa2bf1d0d99f270.json",
+      "manifest_sha256": "e860d19314f49b5c2bf49ec7e62a23568cd29181c6f15da44d27adcad639c52b",
+      "snapshot_path": "data/snapshots/bulk_block_deals/bulk_2026-12-22_97f32994ed56f5c6_p1.csv",
+      "snapshot_sha256": "97f32994ed56f5c686d9f949625b333ffcafef1bb7f7cc7d7b050c9f68d3ac88",
+      "deal_type": "bulk",
+      "trade_date": "2026-12-22",
+      "retrieved_at_utc": "2026-12-22T21:42:15Z"
     }
   ],
   "temporal_boundary": "A current registry match does not prove FPI registration on an earlier trade date because the CDSL directory does not publish registration start dates. Same-day registry presence is reported separately. ODI issuers are not counted as beneficial FPI investors; unmatched counterparties remain unresolved, not non-FPI.",
