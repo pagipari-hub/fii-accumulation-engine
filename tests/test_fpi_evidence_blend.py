@@ -3,7 +3,9 @@ import hashlib
 import json
 from pathlib import Path
 
-from fii_engine.fpi_evidence_blend import build
+from fii_engine.fpi_evidence_blend import _validate_symbol_coverage, build
+
+import pytest
 
 
 def _write_csv(path: Path, rows: list[dict]) -> str:
@@ -18,6 +20,15 @@ def _write_csv(path: Path, rows: list[dict]) -> str:
 def _write_json(path: Path, value: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value), encoding="utf-8")
+
+
+def test_rejects_extra_or_missing_symbols_even_when_row_counts_could_look_valid():
+    with pytest.raises(ValueError, match="universe symbol mismatch"):
+        _validate_symbol_coverage(
+            "daily",
+            [{"symbol": "ABC"}, {"symbol": "EXTRA"}],
+            {"ABC", "XYZ"},
+        )
 
 
 def test_build_blended_matrix_preserves_missingness_and_full_universe(tmp_path):
