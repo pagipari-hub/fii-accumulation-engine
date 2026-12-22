@@ -72,7 +72,7 @@ def test_selects_aggregate_fii_derivatives_workbook():
     result = select_report(_catalogue(), "fii_derivatives_statistics")
     assert result["filename"] == "fii_stats_06-Nov-2026.xls"
     assert result["download_url"] == (
-        "https://nsearchives.nseindia.com/content/fo/fii_stats_06-Nov-2026.xls"
+        "https://nsearchives.nseindia.in/content/fo/fii_stats_06-Nov-2026.xls"
     )
     assert result["attribution_scope"] == "aggregate_fii_derivatives_only"
 
