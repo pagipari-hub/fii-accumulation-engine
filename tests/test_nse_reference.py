@@ -1,3 +1,7 @@
+import gzip
+import io
+import zipfile
+
 from fii_engine.nse_reference import (
     parse_catalog,
     inspect_cm_quality,
