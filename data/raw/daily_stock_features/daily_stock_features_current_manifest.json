@@ -1,80 +1,100 @@
 {
   "dataset": "nifty500_daily_stock_evidence_matrix",
   "schema_version": 1,
-  "generated_at_utc": "2026-11-13T22:45:29.353623+00:00",
-  "trade_date": "2026-11-13",
-  "universe_count": 501,
+  "generated_at_utc": "2026-12-22T04:08:27.948138+00:00",
+  "trade_date": "2026-12-21",
+  "universe_count": 500,
   "universe_collection_status": "success",
-  "output_row_count": 501,
-  "output_sha256": "16132c7957880458df4cfca9bdc6c24b871620741fe47e9f7b08e595027e8fe7",
-  "snapshot_path": "data/snapshots/daily_stock_features/daily_stock_features_2026-11-13_16132c7957880458.csv",
+  "output_row_count": 500,
+  "output_sha256": "8d00a5e1fe409035af7aeb82879b1fef5b9b39eaa98f572d7bf103c3e2903c48",
+  "snapshot_path": "data/snapshots/daily_stock_features/daily_stock_features_2026-12-21_8d00a5e1fe409035.csv",
   "current_path": "data/raw/daily_stock_features/daily_stock_features_current.csv",
   "collector_run_status": {
     "nifty500_universe": {
       "status": "success",
-      "started_at_utc": "2026-11-13T22:45:15.145603+00:00",
-      "completed_at_utc": "2026-11-13T22:45:16.146681+00:00",
+      "started_at_utc": "2026-12-22T04:08:16.614147+00:00",
+      "completed_at_utc": "2026-12-22T04:08:17.073899+00:00",
       "result": {
-        "retrieved_at_utc": "2026-11-13T22:45:16.146157+00:00",
-        "constituent_count": 501,
+        "retrieved_at_utc": "2026-12-22T04:08:17.073304+00:00",
+        "constituent_count": 500,
         "source_freshness_statement": "Data as on last trading day of the previous month",
-        "raw_sha256": "31b764a95cc03ad1d7ddb6c42340de9125ed2c78b3d436bf0dbc8440e4e38c5e",
-        "normalized_sha256": "68e2eac52f778cb8b1b63c2dd5617386a942b6313553f58ef2ef7f4260dfa469",
-        "raw_path": "data/raw/universe/nifty500_source_31b764a95cc03ad1.csv",
-        "snapshot_path": "data/snapshots/universe/nifty500_68e2eac52f778cb8.csv",
-        "manifest_path": "data/snapshots/universe/nifty500_68e2eac52f778cb8.json",
+        "raw_sha256": "f010a10a22caf7cf7fbf7c61fa75a50976b568e0f5cea1bb485744aa1d818c23",
+        "normalized_sha256": "17886adbb366f169450afe4e91e618eea8f3bf5f994bb61407483860e10b305d",
+        "raw_path": "data/raw/universe/nifty500_source_f010a10a22caf7cf.csv",
+        "snapshot_path": "data/snapshots/universe/nifty500_17886adbb366f169.csv",
+        "manifest_path": "data/snapshots/universe/nifty500_17886adbb366f169.json",
         "current_path": "data/raw/universe/nifty500_current.csv"
       }
     },
     "nse_fo_underlyings": {
       "status": "success",
-      "started_at_utc": "2026-11-13T22:45:16.146986+00:00",
-      "completed_at_utc": "2026-11-13T22:45:18.779076+00:00",
+      "started_at_utc": "2026-12-22T04:08:17.074425+00:00",
+      "completed_at_utc": "2026-12-22T04:08:18.133931+00:00",
       "result": {
-        "retrieved_at_utc": "2026-11-13T22:45:18Z",
+        "retrieved_at_utc": "2026-12-22T04:08:18Z",
         "index_underlying_count": 6,
         "individual_stock_underlying_count": 218,
-        "raw_sha256": "651a602baba006be3d97b648626a02f37b2c0b91db7fb7385d43bcd7ba844cd6",
-        "normalized_sha256": "f9326ea63fb3f8482e66dee5b0c55ed1da02786e9e10f9ac8c9303c33a00be93",
-        "raw_path": "data/raw/fno_underlyings/fno_underlyings_source_651a602baba006be.json",
+        "raw_sha256": "3592146b1d2d2d4fd377733a2a3c40109beee1a8097863d36b02f9118acd7da9",
+        "normalized_sha256": "074336df7d7c59d293c4e79ee0e4fe778abf63d79daf8e85240c67d644e43f93",
+        "raw_path": "data/raw/fno_underlyings/fno_underlyings_source_3592146b1d2d2d4f.json",
         "current_path": "data/raw/fno_underlyings/fno_underlyings_current.csv",
-        "snapshot_path": "data/snapshots/fno_underlyings/fno_underlyings_f9326ea63fb3f848.csv",
-        "manifest_path": "data/snapshots/fno_underlyings/fno_underlyings_651a602baba006be_f9326ea63fb3f848.json",
+        "snapshot_path": "data/snapshots/fno_underlyings/fno_underlyings_074336df7d7c59d2.csv",
+        "manifest_path": "data/snapshots/fno_underlyings/fno_underlyings_3592146b1d2d2d4f_074336df7d7c59d2.json",
         "current_manifest_path": "data/raw/fno_underlyings/fno_underlyings_current_manifest.json",
         "reconciliation": {
           "status": "pass",
-          "as_of_date_ist": "2026-11-14",
+          "as_of_date_ist": "2026-12-22",
           "current_individual_stock_count": 218,
-          "tracker_symbols_checked": 139,
-          "baseline_symbols_without_tracker_events": 136,
-          "latest_introduction_count": 82,
-          "latest_exclusion_count": 57,
-          "future_event_count": 5,
+          "tracker_symbols_checked": 142,
+          "baseline_symbols_without_tracker_events": 135,
+          "latest_introduction_count": 83,
+          "latest_exclusion_count": 59,
+          "future_event_count": 9,
           "future_events": [
             {
-              "symbol": "ACUTAAS",
+              "symbol": "CUPID",
               "action": "introduction",
-              "effective_date": "2026-11-25"
+              "effective_date": "2026-12-30"
             },
             {
-              "symbol": "APARINDS",
+              "symbol": "GROWW",
               "action": "introduction",
-              "effective_date": "2026-11-25"
+              "effective_date": "2026-12-30"
             },
             {
-              "symbol": "IEX",
-              "action": "exclusion",
-              "effective_date": "2026-11-25"
-            },
-            {
-              "symbol": "IREDA",
-              "action": "exclusion",
-              "effective_date": "2026-11-25"
+              "symbol": "HBLENGINE",
+              "action": "introduction",
+              "effective_date": "2026-12-30"
             },
             {
               "symbol": "INOXWIND",
               "action": "exclusion",
               "effective_date": "2026-12-30"
+            },
+            {
+              "symbol": "LENSKART",
+              "action": "introduction",
+              "effective_date": "2026-12-30"
+            },
+            {
+              "symbol": "LLOYDSME",
+              "action": "introduction",
+              "effective_date": "2026-12-30"
+            },
+            {
+              "symbol": "TDPOWERSYS",
+              "action": "introduction",
+              "effective_date": "2026-12-30"
+            },
+            {
+              "symbol": "WOCKPHARMA",
+              "action": "introduction",
+              "effective_date": "2026-12-30"
+            },
+            {
+              "symbol": "GODFRYPHLP",
+              "action": "exclusion",
+              "effective_date": "2027-01-27"
             }
           ],
           "unknown_effective_date_event_count": 0,
@@ -89,42 +109,42 @@
           ],
           "mismatch_count": 0,
           "mismatches": [],
-          "tracker_raw_sha256": "eb1ed2aecab8f5236689224cf81df1696ca0e86fb607fe4bb6fbbfee62e1f301",
+          "tracker_raw_sha256": "e48f74eb4e5ee77d24c1f24b1b9652b16e838bdbaf30db482ab217696b44bd57",
           "symbol_aliases_sha256": "d6a72ee7ea05ae3a34e827e4aac262c4d62bbe457a199cf9756db570612d45c8"
         },
-        "reconciliation_path": "data/snapshots/fno_underlyings/fno_tracker_reconciliation_20261114_238fbe22151c.json",
+        "reconciliation_path": "data/snapshots/fno_underlyings/fno_tracker_reconciliation_20261222_ade928431180.json",
         "reconciliation_current_path": "data/raw/fno_underlyings/fno_tracker_reconciliation_current.json"
       }
     },
     "nifty500_fno_status": {
       "status": "success",
-      "started_at_utc": "2026-11-13T22:45:18.779475+00:00",
-      "completed_at_utc": "2026-11-13T22:45:18.782976+00:00",
+      "started_at_utc": "2026-12-22T04:08:18.134522+00:00",
+      "completed_at_utc": "2026-12-22T04:08:18.139600+00:00",
       "result": {
         "counts": {
-          "nifty500_count": 501,
+          "nifty500_count": 500,
           "eligible_count": 217,
-          "not_eligible_count": 284,
+          "not_eligible_count": 283,
           "unknown_count": 0,
           "alias_match_count": 0
         },
         "current_path": "data/raw/fno_universe/nifty500_fno_status_current.csv",
-        "snapshot_path": "data/snapshots/fno_universe/nifty500_fno_status_793b5a41aa50b593.csv",
-        "manifest_path": "data/snapshots/fno_universe/nifty500_fno_status_793b5a41aa50b593.json",
+        "snapshot_path": "data/snapshots/fno_universe/nifty500_fno_status_cd6e36384051e243.csv",
+        "manifest_path": "data/snapshots/fno_universe/nifty500_fno_status_cd6e36384051e243.json",
         "current_manifest_path": "data/raw/fno_universe/nifty500_fno_status_current_manifest.json",
-        "output_sha256": "793b5a41aa50b59305b47daf520dcf0fb8a57d7dee191281ec76fd25d942d716"
+        "output_sha256": "cd6e36384051e2435a37731add5d05aa7cc6da39650a31631fc6690708a0c321"
       }
     },
     "nse_fii_dii": {
       "status": "success",
-      "started_at_utc": "2026-11-13T22:45:18.783182+00:00",
-      "completed_at_utc": "2026-11-13T22:45:21.022145+00:00",
+      "started_at_utc": "2026-12-22T04:08:18.139876+00:00",
+      "completed_at_utc": "2026-12-22T04:08:19.065163+00:00",
       "result": {
         "dataset": "nse_fii_dii_cash_activity",
         "publisher": "National Stock Exchange of India",
-        "retrieved_at_utc": "2026-11-13T22:45:21Z",
-        "raw_response_path": "data/raw/fii_dii/nse_fii_dii_d2b53ffc75009ccc.json",
-        "raw_response_sha256": "d2b53ffc75009ccccc1f174fd6d89984e470f86906a94255bcda82d034b22ce4",
+        "retrieved_at_utc": "2026-12-22T04:08:19Z",
+        "raw_response_path": "data/raw/fii_dii/nse_fii_dii_a3530fb4074072f9.json",
+        "raw_response_sha256": "a3530fb4074072f9a37cd47c4b7f923ff680684d3c617e8effbe80188312dcac",
         "raw_response_bytes": 218,
         "scope": "NSE_only",
         "segment": "capital_market",
@@ -133,14 +153,14 @@
     },
     "nse_cash_market": {
       "status": "success",
-      "started_at_utc": "2026-11-13T22:45:21.022236+00:00",
-      "completed_at_utc": "2026-11-13T22:45:23.181273+00:00",
+      "started_at_utc": "2026-12-22T04:08:19.065291+00:00",
+      "completed_at_utc": "2026-12-22T04:08:21.257912+00:00",
       "result": {
         "publisher": "National Stock Exchange of India",
-        "retrieved_at_utc": "2026-11-13T22:45:22Z",
-        "catalogue_current_date": "13-Nov-2026",
-        "catalogue_previous_date": "12-Nov-2026",
-        "trade_date": "2026-11-13",
+        "retrieved_at_utc": "2026-12-22T04:08:20Z",
+        "catalogue_current_date": "22-Dec-2026",
+        "catalogue_previous_date": "21-Dec-2026",
+        "trade_date": "2026-12-21",
         "finality": "final",
         "datasets_count": 2,
         "data_boundaries_count": 3
@@ -148,41 +168,41 @@
     },
     "nse_fo_bhavcopy": {
       "status": "success",
-      "started_at_utc": "2026-11-13T22:45:23.181303+00:00",
-      "completed_at_utc": "2026-11-13T22:45:25.100233+00:00",
+      "started_at_utc": "2026-12-22T04:08:21.257951+00:00",
+      "completed_at_utc": "2026-12-22T04:08:23.289498+00:00",
       "result": {
-        "trade_date": "2026-11-13",
-        "row_count": 43553,
-        "raw_zip_sha256": "7455447c19eb138dd6799d701aab4fed7d94f0bf0dbac3a3f14ebe257bdeab2c",
-        "csv_sha256": "8141ce285902cfa734ab5440c75ea51902b01e00a244954b90cf7ce0ed506c48",
-        "manifest_path": "data/raw/fno_bhavcopy/manifests/2026-11-13_7455447c19eb138d.json",
-        "raw_zip_path": "data/raw/fno_bhavcopy/2026-11-13_7455447c19eb138d_BhavCopy_NSE_FO_0_0_0_20261113_F_0000.csv.zip",
-        "csv_path": "data/processed/fno_bhavcopy/nse_fo_udiff_2026-11-13_7455447c19eb138d.csv",
-        "retrieved_at_utc": "2026-11-13T22:45:25Z"
+        "trade_date": "2026-12-21",
+        "row_count": 42254,
+        "raw_zip_sha256": "01d251f2a6f51620c6deae56d1ce4a41bdbf5bfa3edf49b34550596268e1c30f",
+        "csv_sha256": "cd5a3bdbb7fc2dc1cbf0e4f820a51ce66804b5fd686fcce875f83a26cbb6a71d",
+        "manifest_path": "data/raw/fno_bhavcopy/manifests/2026-12-21_01d251f2a6f51620.json",
+        "raw_zip_path": "data/raw/fno_bhavcopy/2026-12-21_01d251f2a6f51620_BhavCopy_NSE_FO_0_0_0_20261221_F_0000.csv.zip",
+        "csv_path": "data/processed/fno_bhavcopy/nse_fo_udiff_2026-12-21_01d251f2a6f51620.csv",
+        "retrieved_at_utc": "2026-12-22T04:08:23Z"
       }
     },
     "nse_fo_aggregate_reports": {
       "status": "success",
-      "started_at_utc": "2026-11-13T22:45:25.100441+00:00",
-      "completed_at_utc": "2026-11-13T22:45:26.502600+00:00",
+      "started_at_utc": "2026-12-22T04:08:23.289735+00:00",
+      "completed_at_utc": "2026-12-22T04:08:25.139318+00:00",
       "result": {
         "publisher": "National Stock Exchange of India",
-        "retrieved_at_utc": "2026-11-13T22:45:26Z",
+        "retrieved_at_utc": "2026-12-22T04:08:25Z",
         "datasets_count": 3,
         "attribution_boundary": "Participant reports are category aggregates, not participant-by-stock positions. FII statistics are aggregate FII derivatives data only."
       }
     },
     "nse_bulk_block_deals": {
       "status": "success",
-      "started_at_utc": "2026-11-13T22:45:26.502625+00:00",
-      "completed_at_utc": "2026-11-13T22:45:28.962360+00:00",
+      "started_at_utc": "2026-12-22T04:08:25.139355+00:00",
+      "completed_at_utc": "2026-12-22T04:08:27.490978+00:00",
       "result": {
         "publisher": "National Stock Exchange of India",
         "source_page": "https://www.nseindia.com/report-detail/display-bulk-and-block-deals",
         "api_url": "https://www.nseindia.com/api/historicalOR/bulk-block-short-deals",
-        "retrieved_at_utc": "2026-11-13T22:45:27Z",
-        "requested_from": "2026-11-06",
-        "requested_to": "2026-11-13",
+        "retrieved_at_utc": "2026-12-22T04:08:25Z",
+        "requested_from": "2026-12-15",
+        "requested_to": "2026-12-22",
         "session_bootstrap_http_status": 200,
         "datasets_count": 2,
         "data_boundaries_count": 4
@@ -190,139 +210,119 @@
     },
     "pipeline": {
       "status": "complete",
-      "generated_at_utc": "2026-11-13T22:45:28.962401+00:00",
+      "generated_at_utc": "2026-12-22T04:08:27.491024+00:00",
       "core_market_source_available": true
     }
   },
   "sources": {
     "nifty500_universe": {
       "path": "data/raw/universe/nifty500_current.csv",
-      "sha256": "68e2eac52f778cb8b1b63c2dd5617386a942b6313553f58ef2ef7f4260dfa469",
-      "row_count": 501
+      "sha256": "17886adbb366f169450afe4e91e618eea8f3bf5f994bb61407483860e10b305d",
+      "row_count": 500
     },
     "fno_status": {
       "status": "available",
       "path": "data/raw/fno_universe/nifty500_fno_status_current.csv",
-      "sha256": "793b5a41aa50b59305b47daf520dcf0fb8a57d7dee191281ec76fd25d942d716",
-      "retrieved_at_utc": "2026-11-13T22:45:18Z",
+      "sha256": "cd6e36384051e2435a37731add5d05aa7cc6da39650a31631fc6690708a0c321",
+      "retrieved_at_utc": "2026-12-22T04:08:18Z",
       "effective_date": null
     },
     "cash_market": {
       "status": "available",
-      "trade_date": "2026-11-13",
-      "retrieved_at_utc": "2026-11-13T22:45:22Z",
-      "udiff_path": "/home/runner/work/fii-accumulation-engine/fii-accumulation-engine/data/processed/cash_market/udiff_2026-11-13_5736864df9797ba7_p1.csv",
-      "udiff_sha256": "5736864df9797ba7b0427ec91dc506b5cd07c283edaefa8cf3f5609da4720b9e",
-      "delivery_path": "/home/runner/work/fii-accumulation-engine/fii-accumulation-engine/data/raw/cash_market/delivery_2026-11-13_e61d9f43757c1565.csv",
-      "delivery_sha256": "e61d9f43757c15650ed91d17a32ded435d16815a26deff5dd6c22bbbebbcc674",
+      "trade_date": "2026-12-21",
+      "retrieved_at_utc": "2026-12-22T04:08:20Z",
+      "udiff_path": "/home/runner/work/fii-accumulation-engine/fii-accumulation-engine/data/processed/cash_market/udiff_2026-12-21_da70ff81ab4047ff_p1.csv",
+      "udiff_sha256": "da70ff81ab4047ff8738c2c18195d3e91b8da476bbb85a1889634e4798efc237",
+      "delivery_path": "/home/runner/work/fii-accumulation-engine/fii-accumulation-engine/data/raw/cash_market/delivery_2026-12-21_ec79298c20d731f7.csv",
+      "delivery_sha256": "ec79298c20d731f7a690023c1e354728c4064ee862455564b78703262e76fdae",
       "manifest_path": "data/raw/cash_market/nse_cm_cash_current_manifest.json",
-      "manifest_sha256": "7d5cdb793efadbbeea7422360b4b8bb8af0d2b741581355804639b4c733a9de9",
-      "cash_stock_rows": 3727,
-      "delivery_symbol_series_rows": 3566
+      "manifest_sha256": "cb4f7a37cafe7e8a3092f0bb4dfa020bde12f8ed2037c2029df847e895e7d7f6",
+      "cash_stock_rows": 3761,
+      "delivery_symbol_series_rows": 3599
     },
     "fno_bhavcopy": {
       "status": "available",
-      "trade_date": "2026-11-13",
-      "retrieved_at_utc": "2026-11-13T22:45:25Z",
-      "path": "/home/runner/work/fii-accumulation-engine/fii-accumulation-engine/data/processed/fno_bhavcopy/nse_fo_udiff_2026-11-13_7455447c19eb138d.csv",
-      "sha256": "8141ce285902cfa734ab5440c75ea51902b01e00a244954b90cf7ce0ed506c48",
+      "trade_date": "2026-12-21",
+      "retrieved_at_utc": "2026-12-22T04:08:23Z",
+      "path": "/home/runner/work/fii-accumulation-engine/fii-accumulation-engine/data/processed/fno_bhavcopy/nse_fo_udiff_2026-12-21_01d251f2a6f51620.csv",
+      "sha256": "cd5a3bdbb7fc2dc1cbf0e4f820a51ce66804b5fd686fcce875f83a26cbb6a71d",
       "manifest_path": "data/raw/fno_bhavcopy/nse_fo_udiff_current_manifest.json",
-      "manifest_sha256": "a778046f839486545f8203c255d9dbed4eb7057702ae1527da9453b9580feb56",
+      "manifest_sha256": "f36124e0cff54056aeb8d3d1ff30e48ef004df1c623b2545b6139b63bbd5765d",
       "attribution_scope": "market_wide_contract_activity_not_participant_specific"
     },
     "bulk_block_deals": {
       "status": "available",
-      "requested_from": "2026-11-06",
-      "requested_to": "2026-11-13",
-      "current_for_trade_date": true,
-      "retrieved_at_utc": "2026-11-13T22:45:27Z",
+      "requested_from": "2026-12-15",
+      "requested_to": "2026-12-22",
+      "current_for_trade_date": false,
+      "retrieved_at_utc": "2026-12-22T04:08:25Z",
       "manifest_path": "data/raw/bulk_block_deals/current_manifest.json",
-      "manifest_sha256": "373d3c95e8fa90bd46108b2bd5f1b32bece6feb152551398f4463e9119efff2c",
-      "unique_event_count": 570,
+      "manifest_sha256": "e62507954d99b46fa86f70ffafbcd128a12a32f638c92f409cdc17fb26407d77",
+      "unique_event_count": 857,
       "snapshot_refs": [
         {
-          "path": "/home/runner/work/fii-accumulation-engine/fii-accumulation-engine/data/snapshots/bulk_block_deals/bulk_2026-11-06_9bb708b1a8347a72_p1.csv",
-          "sha256": "9bb708b1a8347a72510d2a4bca7938db91f93e20a69d4ce136d33c322d0ea206",
-          "trade_date": "2026-11-06",
-          "row_count": 96
+          "path": "/home/runner/work/fii-accumulation-engine/fii-accumulation-engine/data/snapshots/bulk_block_deals/bulk_2026-12-15_533f901767947f08_p1.csv",
+          "sha256": "533f901767947f08d8918509989b79bb1ddbb36b9643fa37c3c031c9854fbed2",
+          "trade_date": "2026-12-15",
+          "row_count": 178
         },
         {
-          "path": "/home/runner/work/fii-accumulation-engine/fii-accumulation-engine/data/snapshots/bulk_block_deals/bulk_2026-11-08_7943070d55f6c2ea_p1.csv",
-          "sha256": "7943070d55f6c2ea6075cc4144b62f32f3bbde8b08b1ec5a1740f8ca8b5195f4",
-          "trade_date": "2026-11-08",
-          "row_count": 3
+          "path": "/home/runner/work/fii-accumulation-engine/fii-accumulation-engine/data/snapshots/bulk_block_deals/bulk_2026-12-16_dce9fe023d89e9e3_p1.csv",
+          "sha256": "dce9fe023d89e9e3a45ccd1cc05f764274eba9e74e4aff1c611522ba00d9cebf",
+          "trade_date": "2026-12-16",
+          "row_count": 193
         },
         {
-          "path": "/home/runner/work/fii-accumulation-engine/fii-accumulation-engine/data/snapshots/bulk_block_deals/bulk_2026-11-09_75669c39d793f2ee_p1.csv",
-          "sha256": "75669c39d793f2ee962e295fe37b562385f3c12d8eefde0b76728ff16e30a083",
-          "trade_date": "2026-11-09",
-          "row_count": 76
+          "path": "/home/runner/work/fii-accumulation-engine/fii-accumulation-engine/data/snapshots/bulk_block_deals/bulk_2026-12-17_18f1b4f8bace0352_p1.csv",
+          "sha256": "18f1b4f8bace0352541aa7bc129e9110b82a8b111a78306df1bc17ea0f3fdf12",
+          "trade_date": "2026-12-17",
+          "row_count": 154
         },
         {
-          "path": "/home/runner/work/fii-accumulation-engine/fii-accumulation-engine/data/snapshots/bulk_block_deals/bulk_2026-11-11_0a0124194066ca63_p1.csv",
-          "sha256": "0a0124194066ca63f319bec29c83f5391b16b0cb2ebaacd2ad3f35bd4f23d2d7",
-          "trade_date": "2026-11-11",
-          "row_count": 71
+          "path": "/home/runner/work/fii-accumulation-engine/fii-accumulation-engine/data/snapshots/bulk_block_deals/bulk_2026-12-18_63fb22a166ab851d_p1.csv",
+          "sha256": "63fb22a166ab851d5328c3ad746826d6a7210d70953081e5aaac171e14d6915a",
+          "trade_date": "2026-12-18",
+          "row_count": 165
         },
         {
-          "path": "/home/runner/work/fii-accumulation-engine/fii-accumulation-engine/data/snapshots/bulk_block_deals/bulk_2026-11-12_c3327c25d130d186_p1.csv",
-          "sha256": "c3327c25d130d1863d82505916f962456134d5e0dd03299056a5905ab46cd521",
-          "trade_date": "2026-11-12",
-          "row_count": 134
+          "path": "/home/runner/work/fii-accumulation-engine/fii-accumulation-engine/data/snapshots/bulk_block_deals/bulk_2026-12-21_9f5886ffae6ce4a6_p1.csv",
+          "sha256": "9f5886ffae6ce4a6b07afd1f8c5e2815b8b85a1808c451ff00eb5902f72d0e11",
+          "trade_date": "2026-12-21",
+          "row_count": 107
         },
         {
-          "path": "/home/runner/work/fii-accumulation-engine/fii-accumulation-engine/data/snapshots/bulk_block_deals/bulk_2026-11-13_35277c0e107be49e_p1.csv",
-          "sha256": "35277c0e107be49e7ccd6e7d741c6894395d23e9aed8c6cc0129b22c895712a9",
-          "trade_date": "2026-11-13",
-          "row_count": 136
+          "path": "/home/runner/work/fii-accumulation-engine/fii-accumulation-engine/data/snapshots/bulk_block_deals/block_2026-12-16_be6d51a44eda4e23_p1.csv",
+          "sha256": "be6d51a44eda4e234c5edbfd70913c8282bf5d031bbf5628a1d2345ce247646c",
+          "trade_date": "2026-12-16",
+          "row_count": 12
         },
         {
-          "path": "/home/runner/work/fii-accumulation-engine/fii-accumulation-engine/data/snapshots/bulk_block_deals/block_2026-11-06_51e3f9a57c071871_p1.csv",
-          "sha256": "51e3f9a57c0718716386f99c5c0e2a3462a4fe9a5151e0155e361172a49818d1",
-          "trade_date": "2026-11-06",
+          "path": "/home/runner/work/fii-accumulation-engine/fii-accumulation-engine/data/snapshots/bulk_block_deals/block_2026-12-17_b15e0096d68ca81e_p1.csv",
+          "sha256": "b15e0096d68ca81efb8a183c5532b6e5ff98801c0134f862ff41fd1f0e1d7eff",
+          "trade_date": "2026-12-17",
+          "row_count": 28
+        },
+        {
+          "path": "/home/runner/work/fii-accumulation-engine/fii-accumulation-engine/data/snapshots/bulk_block_deals/block_2026-12-18_4b6eaea753316f3e_p1.csv",
+          "sha256": "4b6eaea753316f3e8f685a1d7135175497966204ce7d679392f0f17b4459e6f3",
+          "trade_date": "2026-12-18",
           "row_count": 20
-        },
-        {
-          "path": "/home/runner/work/fii-accumulation-engine/fii-accumulation-engine/data/snapshots/bulk_block_deals/block_2026-11-09_d653854978f9d2a7_p1.csv",
-          "sha256": "d653854978f9d2a74a794c48b0a2eaf42ab1466e381db98cbc4ab1f106e44c6e",
-          "trade_date": "2026-11-09",
-          "row_count": 2
-        },
-        {
-          "path": "/home/runner/work/fii-accumulation-engine/fii-accumulation-engine/data/snapshots/bulk_block_deals/block_2026-11-11_0c8df3c49eb6b787_p1.csv",
-          "sha256": "0c8df3c49eb6b78792aa9f1438242cb2907c6f8d59960dbc3e342d2470ac4bf3",
-          "trade_date": "2026-11-11",
-          "row_count": 6
-        },
-        {
-          "path": "/home/runner/work/fii-accumulation-engine/fii-accumulation-engine/data/snapshots/bulk_block_deals/block_2026-11-12_cd12e2d622473ff7_p1.csv",
-          "sha256": "cd12e2d622473ff76df61c506255a689ff05b252f1c2cc52be811ffb6458a5f8",
-          "trade_date": "2026-11-12",
-          "row_count": 2
-        },
-        {
-          "path": "/home/runner/work/fii-accumulation-engine/fii-accumulation-engine/data/snapshots/bulk_block_deals/block_2026-11-13_24cf14d8c4cc90fb_p1.csv",
-          "sha256": "24cf14d8c4cc90fbde24b52bf9f9f9230c10607770fe64e4b7484c3ecdfdfd62",
-          "trade_date": "2026-11-13",
-          "row_count": 26
         }
       ],
       "counterparty_classification": "unclassified_not_FPI_attributed"
     }
   },
   "counts": {
-    "universe": 501,
+    "universe": 500,
     "cash_observed": 500,
-    "delivery_reported": 498,
+    "delivery_reported": 499,
     "futures_observed": 217,
     "options_observed": 217,
-    "deals_no_record_in_available_snapshots": 489,
-    "futures_not_applicable": 284,
-    "options_not_applicable": 284,
-    "deals_observed_events": 12,
-    "cash_unavailable": 1,
-    "delivery_not_found": 1,
-    "delivery_not_reported": 2
+    "deals_stale_window_no_record": 489,
+    "futures_not_applicable": 283,
+    "options_not_applicable": 283,
+    "deals_stale_window_observed_events": 11,
+    "delivery_not_reported": 1
   },
   "scoring_status": "input_matrix_only_no_production_scores",
   "limitations": [
