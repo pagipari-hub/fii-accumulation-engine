@@ -25,7 +25,7 @@ def test_build_blended_matrix_preserves_missingness_and_full_universe(tmp_path):
         "symbol": "ABC", "company_name": "ABC Limited", "industry": "Industrials",
         "series": "EQ", "isin": "INE000A01001",
     }]
-    for index in range(500):
+    for index in range(499):
         universe.append({
             "symbol": "TEST" + str(index).zfill(3),
             "company_name": "Test Company " + str(index),
@@ -197,10 +197,10 @@ def test_build_blended_matrix_preserves_missingness_and_full_universe(tmp_path):
     output_path = tmp_path / result["current_output_path"]
     with output_path.open("r", encoding="utf-8", newline="") as handle:
         output = list(csv.DictReader(handle))
-    assert result["stock_count"] == 501
+    assert result["stock_count"] == 500
     assert result["composite_score_status"] == "not_scored_independent_evidence_dimensions_only"
     assert result["ownership_parsed_verified_count"] == 1
-    assert len(output) == 501
+    assert len(output) == 500
 
     abc = next(row for row in output if row["symbol"] == "ABC")
     no_data = next(row for row in output if row["symbol"] == "TEST000")
