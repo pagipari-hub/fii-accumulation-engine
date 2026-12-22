@@ -82,8 +82,8 @@ jobs:
           with output_path.open("r", encoding="utf-8", newline="") as handle:
               rows = list(csv.DictReader(handle))
           assert manifest["status"] == "complete"
-          assert manifest["stock_count"] == 501
-          assert len(rows) == 501
+          assert manifest["stock_count"] == 500
+          assert len(rows) == 500
           assert manifest["composite_score_status"] == "not_scored_independent_evidence_dimensions_only"
           assert manifest["universe_snapshot_manifest_path"]
           assert manifest["source_hashes"]["daily_stock_features"]
