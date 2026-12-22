@@ -115,15 +115,15 @@ def select_cm_security_master(catalog: dict) -> dict:
     if len(matches) != 1:
         observed = [
             {
+                "keys": sorted(record.keys()),
                 "fileKey": record.get("fileKey"),
                 "displayName": _clean_text(str(record.get("displayName", ""))),
                 "fileActlName": record.get("fileActlName"),
+                "filePath": record.get("filePath"),
             }
             for record in catalog["CurrentDay"]
             if isinstance(record, dict)
-            and ("security" in str(record.get("displayName", "")).casefold()
-                 or "mii" in str(record.get("displayName", "")).casefold())
-        ][:20]
+        ][:40]
         raise ValueError(
             "expected exactly one NSE-listed CM MII security master; "
             f"found {len(matches)}; observed_candidates={json.dumps(observed, ensure_ascii=False)}"
