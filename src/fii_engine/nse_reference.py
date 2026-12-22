@@ -148,7 +148,7 @@ def _cm_mii_record(current_date: str) -> dict:
 
 
 def _extract_cm_mii_gzip(payload: bytes, expected_filename: str) -> bytes:
-    if payload.startswith(b"PK\\x03\\x04"):
+    if payload.startswith(b"PK\x03\x04"):
         try:
             with zipfile.ZipFile(io.BytesIO(payload)) as archive:
                 matches = [
@@ -163,7 +163,7 @@ def _extract_cm_mii_gzip(payload: bytes, expected_filename: str) -> bytes:
                 payload = archive.read(matches[0])
         except zipfile.BadZipFile as exc:
             raise ValueError("NSE MII API returned an invalid ZIP archive") from exc
-    if not payload.startswith(b"\\x1f\\x8b"):
+    if not payload.startswith(b"\x1f\x8b"):
         try:
             error = json.loads(payload.decode("utf-8-sig"))
         except (UnicodeDecodeError, json.JSONDecodeError):
