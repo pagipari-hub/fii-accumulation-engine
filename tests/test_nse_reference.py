@@ -11,7 +11,7 @@ def _record(**overrides):
     record = {
         "fileKey": "NSE-FO-CONTRACT-CSV",
         "fileActlName": "NSE_FO_contract_06112026.csv.gz",
-        "filePath": "https://nsearchives.nseindia.com/content/fo/",
+        "filePath": "https://nsearchives.nseindia.in/content/fo/",
         "tradingDate": "06-Nov-2026",
         "displayName": "F&O-MII – Contract File (.gz) (NSE Exclusive contract)",
         "fileSize": "1.87 MB",
@@ -69,7 +69,7 @@ def test_selects_nse_listed_cm_security_master_not_interop_variant():
     cm = {
         "fileKey": "CM-MII-SECURITY-CSV",
         "fileActlName": "NSE_CM_security_06112026.csv.gz",
-        "filePath": "https://nsearchives.nseindia.com/content/equities/",
+        "filePath": "https://nsearchives.nseindia.in/content/equities/",
         "tradingDate": "06-Nov-2026",
         "displayName": "CM - MII - Security File (.gz) (NSE Listed securities)",
     }
