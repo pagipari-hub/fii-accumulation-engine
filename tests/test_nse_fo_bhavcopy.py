@@ -52,7 +52,7 @@ def _catalogue_record(trading_date, filename):
     return {
         "fileKey": REPORT_KEY,
         "fileActlName": filename,
-        "filePath": "https://nsearchives.nseindia.com/content/fo/",
+        "filePath": "https://nsearchives.nseindia.in/content/fo/",
         "tradingDate": trading_date,
         "displayName": "F&O-UDiFF Common Bhavcopy Final (zip)",
         "fileSize": "1.22 MB",
