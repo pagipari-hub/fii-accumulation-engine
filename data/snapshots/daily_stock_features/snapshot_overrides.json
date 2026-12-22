@@ -1,0 +1,21 @@
+{
+  "2026-11-09": {
+    "selected_snapshot_path": "data/snapshots/daily_stock_features/daily_stock_features_2026-11-09_2d9b201f31100ec5.csv",
+    "selected_sha256": "2d9b201f31100ec5b5f2b6409e93e377e70b49c2e51f72fc65d80430570f245f",
+    "superseded_snapshot_path": "data/snapshots/daily_stock_features/daily_stock_features_2026-11-09_997d7402492ccada.csv",
+    "superseded_sha256": "997d7402492ccada5b4335a7723650a3078f68666d6492704cb3dd627f820f7a",
+    "reason": "The selected snapshot is the later 2026-11-10 22:28 UTC capture. Its current manifest records universe_collection_status=success and includes the validated F&O status and contract fields. The superseded 2026-11-10 00:48 UTC capture records universe_collection_status=failure and fno_status=unknown for all constituents. Both have the same 501-symbol universe and cash/delivery values; the later capture supersedes the earlier incomplete capture.",
+    "evidence_commits": [
+      {
+        "sha": "7528162e5d4a33ccc0bfafff01d23f3cf63310fd",
+        "committed_at_utc": "2026-11-10T00:48:51Z",
+        "manifest_status": "universe_collection_status=failure"
+      },
+      {
+        "sha": "a796344f20d8d45ec8716d303885105573a7d6ac",
+        "committed_at_utc": "2026-11-10T22:28:42Z",
+        "manifest_status": "universe_collection_status=success"
+      }
+    ]
+  }
+}
