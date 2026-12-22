@@ -7,7 +7,8 @@ from fii_engine.nse_reference import (
     inspect_cm_quality,
     inspect_fo_quality,
     _cm_mii_record,
-    _extract_cm_mii_gzip,
+    _fo_mii_record,
+    _extract_mii_gzip,
     select_cm_security_master,
     select_cm_security_master_from_page,
     select_fo_contract_master,
@@ -120,7 +121,14 @@ def test_extract_cm_mii_gzip_from_official_api_zip():
     archive_buffer = io.BytesIO()
     with zipfile.ZipFile(archive_buffer, "w", zipfile.ZIP_DEFLATED) as archive:
         archive.writestr(filename, gzip_payload)
-    assert _extract_cm_mii_gzip(archive_buffer.getvalue(), filename) == gzip_payload
+    assert _extract_mii_gzip(archive_buffer.getvalue(), filename) == gzip_payload
+
+
+def test_fo_mii_record_uses_official_archive_label_and_date():
+    record = _fo_mii_record("22-Dec-2026")
+    assert record["dataset"] == "nse_fo_contract_master"
+    assert record["filename"] == "NSE_FO_contract_22122026.csv.gz"
+    assert record["display_name"] == "F&O-MII - Contract File (.gz) (NSE Exclusive contract)"
 
 
 def test_cm_security_master_rejects_missing_or_ambiguous_source():
