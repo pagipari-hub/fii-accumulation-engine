@@ -143,6 +143,21 @@ def _unique_index(rows: list[dict[str, str]], key: str, label: str) -> dict[str,
     return {row[key].strip().upper(): row for row in rows}
 
 
+def _validate_symbol_coverage(
+    label: str, rows: list[dict[str, str]], expected_symbols: set[str]
+) -> None:
+    actual_symbols = {row.get("symbol", "").strip().upper() for row in rows}
+    if "" in actual_symbols:
+        raise ValueError(f"{label} contains a blank symbol")
+    if actual_symbols != expected_symbols:
+        missing = sorted(expected_symbols - actual_symbols)
+        extra = sorted(actual_symbols - expected_symbols)
+        raise ValueError(
+            f"{label} universe symbol mismatch: "
+            f"missing={missing[:20]}, extra={extra[:20]}"
+        )
+
+
 def _load_universe(root: Path) -> tuple[list[dict], dict]:
     path = root / UNIVERSE_CSV
     payload = path.read_bytes()
@@ -299,12 +314,14 @@ def build(root: Path = Path(".")) -> dict:
     share_by_symbol = _unique_index(share_rows, "symbol", "shareholding ownership")
 
     expected_count = len(universe_rows)
+    expected_symbols = {row["symbol"].strip().upper() for row in universe_rows}
     for label, rows in (
         ("daily", daily_rows), ("historical", historical_rows),
         ("deal", deal_rows), ("shareholding", share_rows),
     ):
         if len(rows) != expected_count:
             raise ValueError(f"{label} row count {len(rows)} does not match universe {expected_count}")
+        _validate_symbol_coverage(label, rows, expected_symbols)
     if share_manifest.get("universe_sha256") != universe_meta["sha256"]:
         raise ValueError("shareholding universe hash does not match current Nifty 500 snapshot")
     if deal_manifest.get("universe_csv_sha256") != universe_meta["sha256"]:
