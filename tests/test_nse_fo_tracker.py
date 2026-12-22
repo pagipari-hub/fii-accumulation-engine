@@ -9,7 +9,7 @@ from fii_engine.nse_fo_tracker import find_tracker_url, inspect_workbook, parse_
 
 def test_find_tracker_url_uses_nse_link_text_and_resolves_relative_url():
     html = (
-        '<a href="https://nsearchives.nseindia.com/files/tracker.xlsx">'
+        '<a href="https://nsearchives.nseindia.in/files/tracker.xlsx">'
         'F&amp;O Stock Introduction and Exclusion Tracker</a>'
     )
     assert find_tracker_url(html).endswith("/files/tracker.xlsx")

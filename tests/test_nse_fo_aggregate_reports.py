@@ -12,7 +12,7 @@ from fii_engine.nse_fo_aggregate_reports import (
 )
 
 
-def _record(key, filename, trading_date, path="https://nsearchives.nseindia.com/content/nsccl/"):
+def _record(key, filename, trading_date, path="https://nsearchives.nseindia.in/content/nsccl/"):
     return {
         "fileKey": key,
         "fileActlName": filename,
@@ -42,7 +42,7 @@ def _catalogue():
                 "FO-FII-DERIVATIVE-STAT",
                 "fii_stats_06-Nov-2026.xls",
                 "06-Nov-2026",
-                "https://nsearchives.nseindia.com/content/fo/",
+                "https://nsearchives.nseindia.in/content/fo/",
             ),
         ],
         "PreviousDay": [
@@ -72,7 +72,7 @@ def test_selects_aggregate_fii_derivatives_workbook():
     result = select_report(_catalogue(), "fii_derivatives_statistics")
     assert result["filename"] == "fii_stats_06-Nov-2026.xls"
     assert result["download_url"] == (
-        "https://nsearchives.nseindia.com/content/fo/fii_stats_06-Nov-2026.xls"
+        "https://nsearchives.nseindia.in/content/fo/fii_stats_06-Nov-2026.xls"
     )
     assert result["attribution_scope"] == "aggregate_fii_derivatives_only"
 
