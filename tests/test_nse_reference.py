@@ -112,7 +112,7 @@ def test_cm_mii_record_uses_catalogue_date_for_exact_archive_name():
 
 def test_extract_cm_mii_gzip_from_official_api_zip():
     filename = "NSE_CM_security_22122026.csv.gz"
-    gzip_payload = gzip.compress(b"SYMBOL,ISIN\\nABC,INE000A01001\\n")
+    gzip_payload = gzip.compress(b"SYMBOL,ISIN\nABC,INE000A01001\n")
     archive_buffer = io.BytesIO()
     with zipfile.ZipFile(archive_buffer, "w", zipfile.ZIP_DEFLATED) as archive:
         archive.writestr(filename, gzip_payload)
