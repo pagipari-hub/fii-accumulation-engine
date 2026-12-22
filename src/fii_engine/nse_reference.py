@@ -18,7 +18,7 @@ from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode, urljoin, urlparse
+from urllib.parse import quote, urlencode, urljoin, urlparse
 from urllib.request import HTTPCookieProcessor, Request, build_opener
 from http.cookiejar import CookieJar
 
@@ -180,29 +180,46 @@ def _extract_cm_mii_gzip(payload: bytes, expected_filename: str) -> bytes:
     return payload
 
 
-def _download_cm_mii_from_official_api(current_date: str) -> tuple[dict, bytes]:
-    record = _cm_mii_record(current_date)
+def _download_cm_mii_from_official_api(
+    current_date: str, previous_date: str | None = None
+) -> tuple[dict, bytes]:
     archives = [{
-        "name": record["display_name"],
+        "name": "CM - MII - Security File (.gz) (NSE Listed securities)",
         "type": "daily-reports",
         "category": "capital-market",
         "section": "equities",
     }]
-    api_url = BASE_URL + "/api/reports?" + urlencode({
-        "archives": json.dumps(archives, separators=(",", ":")),
-        "date": current_date,
-        "type": "Equities",
-        "mode": "single",
-    })
-    payload = _get(
-        api_url,
-        referer=CM_REPORT_PAGE,
-        accept="application/octet-stream,application/zip,*/*",
+    # NSE's browser client uses encodeURIComponent(JSON.stringify(archives)),
+    # which encodes spaces as %20 (not application/x-www-form-urlencoded '+').
+    encoded_archives = quote(json.dumps(archives, separators=(",", ":")), safe="")
+    candidate_dates = [current_date]
+    if previous_date and previous_date != current_date:
+        candidate_dates.append(previous_date)
+    errors = []
+    for report_date in candidate_dates:
+        record = _cm_mii_record(report_date)
+        api_url = (
+            BASE_URL + "/api/reports?archives=" + encoded_archives
+            + "&date=" + quote(report_date, safe="")
+            + "&type=Equities&mode=single"
+        )
+        try:
+            payload = _get(
+                api_url,
+                referer=CM_REPORT_PAGE,
+                accept="application/octet-stream,application/zip,*/*",
+            )
+            payload = _extract_cm_mii_gzip(payload, record["filename"])
+        except RuntimeError as exc:
+            errors.append(f"{report_date}: {exc}")
+            continue
+        record["download_url"] = api_url
+        record["file_size_reported"] = len(payload)
+        return record, payload
+    raise RuntimeError(
+        "NSE CM MII master unavailable for current and previous catalogue dates: "
+        + " | ".join(errors)
     )
-    payload = _extract_cm_mii_gzip(payload, record["filename"])
-    record["download_url"] = api_url
-    record["file_size_reported"] = len(payload)
-    return record, payload
 
 
 def select_cm_security_master_from_page(payload: bytes, current_date: str) -> dict:
@@ -471,7 +488,9 @@ def ingest(output_dir: Path = Path("artifacts/nse-reference")) -> dict:
 
     # NSE's All Reports page delegates this download to SingledownloadReports
     # and /api/reports; it is not present in /api/daily-reports?key=CM.
-    cm_record, cm_payload = _download_cm_mii_from_official_api(cm_catalog["currentDate"])
+    cm_record, cm_payload = _download_cm_mii_from_official_api(
+        cm_catalog["currentDate"], cm_catalog.get("previousDate")
+    )
     fo_record = select_fo_contract_master(fo_catalog)
     cm_capture = _capture(cm_record, CM_REPORT_PAGE, output_dir, payload=cm_payload)
     fo_capture = _capture(fo_record, FO_REPORT_PAGE, output_dir)
