@@ -79,9 +79,9 @@ jobs:
           manifest = json.loads(path.read_text())
           assert manifest["status"] in {"complete", "complete_no_deals"}
           assert manifest["registry_snapshot_sha256"]
-          assert manifest["universe_row_count"] == 501
-          assert manifest["stock_summary_row_count"] == 501
-          assert manifest["nifty500_snapshot_member_count"] == 501
+          assert manifest["universe_row_count"] == 500
+          assert manifest["stock_summary_row_count"] == 500
+          assert manifest["nifty500_snapshot_member_count"] == 500
           assert manifest["universe_csv_sha256"]
           assert manifest["universe_join_policy"]
           assert manifest["universe_snapshot_manifest_path"]
