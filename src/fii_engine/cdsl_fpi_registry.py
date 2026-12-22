@@ -19,6 +19,7 @@ from zoneinfo import ZoneInfo
 
 LETTERS = tuple("ABCDEFGHIJKLMNOPQRSTUVWXYZ")
 REGISTRY_URL = "https://www.cdslindia.com/Publications/RegForeignInstInvstr.aspx?indexname={letter}"
+REGISTRY_FALLBACK_URL = "https://www.cdslindia.com/publications/RegForeignInstInvstr.aspx/RegForeignInstInvstr.aspx?indexname={letter}"
 PARSER_VERSION = 1
 MIN_EXPECTED_RECORDS = 10_000
 USER_AGENT = (
@@ -135,6 +136,7 @@ def _fetch(opener, url: str) -> tuple[bytes, str]:
         "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "Accept-Language": "en-US,en;q=0.9",
         "Cache-Control": "no-cache",
+        "Referer": "https://www.cdslindia.com/",
     })
     for attempt in range(4):
         try:
@@ -219,6 +221,12 @@ def collect(
     retrieved_at_utc = retrieved_at.isoformat()
     retrieved_date_ist = retrieved_at.astimezone(ZoneInfo("Asia/Kolkata")).date().isoformat()
     opener = build_opener(HTTPCookieProcessor(CookieJar()))
+    # Establish a first-party session before requesting the alphabetic directory.
+    try:
+        _fetch(opener, "https://www.cdslindia.com/")
+    except Exception:
+        # The directory request below remains authoritative; session bootstrap is best-effort.
+        pass
     all_records = []
     page_results = []
 
@@ -226,15 +234,29 @@ def collect(
         url = REGISTRY_URL.format(letter=letter)
         item = {"letter": letter, "url": url}
         try:
-            payload, content_type = _fetch(opener, url)
+            payload = b""
+            content_type = ""
+            parsed = {"records": [], "table_count": 0, "skipped_table_count": 0}
+            attempted_urls = [url, REGISTRY_FALLBACK_URL.format(letter=letter)]
+            last_error = None
+            for candidate_url in attempted_urls:
+                try:
+                    candidate_payload, candidate_type = _fetch(opener, candidate_url)
+                    candidate_parsed = parse_registry_html_with_stats(candidate_payload)
+                    if candidate_parsed["records"]:
+                        url = candidate_url
+                        payload, content_type, parsed = candidate_payload, candidate_type, candidate_parsed
+                        break
+                    last_error = "response contained no parsed CDSL registry records"
+                except Exception as exc:
+                    last_error = str(exc)
+            records = parsed["records"]
+            if not records:
+                raise ValueError(f"CDSL registry page {letter} unavailable from both official paths: {last_error}")
             digest = hashlib.sha256(payload).hexdigest()
             raw_path = output_dir / "pages" / f"registry_{letter}.html"
             raw_path.parent.mkdir(parents=True, exist_ok=True)
             raw_path.write_bytes(payload)
-            parsed = parse_registry_html_with_stats(payload)
-            records = parsed["records"]
-            if not records:
-                raise ValueError(f"CDSL registry page {letter} contained no parsed records")
             for record in records:
                 valid_date = parse_valid_upto(record["valid_upto_raw"])
                 all_records.append({
