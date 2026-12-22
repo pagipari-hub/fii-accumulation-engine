@@ -68,6 +68,10 @@ def _load_daily_snapshots(root: Path) -> tuple[list[dict], list[str]]:
     if not paths:
         raise FileNotFoundError("no immutable daily stock feature snapshots found")
     by_date: dict[str, dict] = {}
+    overrides_path = directory / "snapshot_overrides.json"
+    overrides = json.loads(overrides_path.read_text(encoding="utf-8")) if overrides_path.is_file() else {}
+    if not isinstance(overrides, dict):
+        raise ValueError("daily snapshot overrides must be a JSON object")
     for path in paths:
         match = re.fullmatch(
             r"daily_stock_features_(\d{4}-\d{2}-\d{2})_([0-9a-f]{16})\.csv",
@@ -96,10 +100,33 @@ def _load_daily_snapshots(root: Path) -> tuple[list[dict], list[str]]:
         if any(not value for value in isins.values()):
             raise ValueError(f"blank ISIN in daily stock snapshot: {path}")
         if snapshot_date in by_date:
-            raise ValueError(
-                f"multiple immutable stock snapshots exist for {snapshot_date}; "
-                "resolve the corrected/revised snapshot explicitly before rolling analysis"
-            )
+            override = overrides.get(snapshot_date)
+            if not isinstance(override, dict):
+                raise ValueError(
+                    f"multiple immutable stock snapshots exist for {snapshot_date}; "
+                    "resolve the corrected/revised snapshot explicitly before rolling analysis"
+                )
+            selected_path = override.get("selected_snapshot_path")
+            selected_sha = override.get("selected_sha256")
+            superseded_path = override.get("superseded_snapshot_path")
+            superseded_sha = override.get("superseded_sha256")
+            reason = override.get("reason")
+            if not all(isinstance(value, str) and value.strip() for value in (
+                selected_path, selected_sha, superseded_path, superseded_sha, reason
+            )):
+                raise ValueError(f"invalid explicit snapshot override for {snapshot_date}")
+            current = by_date[snapshot_date]
+            current_path = current["path"]
+            if current_path == selected_path:
+                if current["sha256"] != selected_sha or path.relative_to(root).as_posix() != superseded_path or digest != superseded_sha:
+                    raise ValueError(f"snapshot override evidence mismatch for {snapshot_date}")
+                continue
+            if current_path == superseded_path and current["sha256"] == superseded_sha:
+                if path.relative_to(root).as_posix() != selected_path or digest != selected_sha:
+                    raise ValueError(f"snapshot override evidence mismatch for {snapshot_date}")
+                del by_date[snapshot_date]
+            else:
+                raise ValueError(f"snapshot override does not identify the conflicting files for {snapshot_date}")
         by_date[snapshot_date] = {
             "date": snapshot_date,
             "rows": {row["symbol"]: row for row in rows},
