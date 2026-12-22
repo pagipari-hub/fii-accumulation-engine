@@ -359,8 +359,13 @@ def _capture(record: dict, page_url: str, output_dir: Path) -> dict:
 
 def ingest(output_dir: Path = Path("artifacts/nse-reference")) -> dict:
     # Load both official report pages first to establish the same-origin session.
+    output_dir.mkdir(parents=True, exist_ok=True)
+    raw_dir = output_dir / "raw"
+    raw_dir.mkdir(parents=True, exist_ok=True)
     cm_page = _get(CM_REPORT_PAGE, referer=BASE_URL + "/", accept="text/html,*/*")
-    _get(FO_REPORT_PAGE, referer=CM_REPORT_PAGE, accept="text/html,*/*")
+    (raw_dir / "cm_all_reports.html").write_bytes(cm_page)
+    fo_page = _get(FO_REPORT_PAGE, referer=CM_REPORT_PAGE, accept="text/html,*/*")
+    (raw_dir / "fo_all_reports.html").write_bytes(fo_page)
 
     cm_url = REPORT_API + "?" + urlencode({"key": "CM"})
     fo_url = REPORT_API + "?" + urlencode({"key": "FO"})
