@@ -578,6 +578,24 @@ def ingest(output_dir: Path = Path("artifacts/nse-reference")) -> dict:
             "CM": cm_catalog["currentDate"],
             "FO": fo_catalog["currentDate"],
         },
+        "catalogue_records": {
+            "CM": [
+                {
+                    key: record.get(key)
+                    for key in ("fileKey", "displayName", "fileActlName", "filePath", "tradingDate")
+                }
+                for record in cm_catalog["CurrentDay"]
+                if isinstance(record, dict)
+            ],
+            "FO": [
+                {
+                    key: record.get(key)
+                    for key in ("fileKey", "displayName", "fileActlName", "filePath", "tradingDate")
+                }
+                for record in fo_catalog["CurrentDay"]
+                if isinstance(record, dict)
+            ],
+        },
         "captures": [cm_capture, fo_capture],
         "scope_note": (
             "CM security master is NSE-listed reference data; FO contract master is "
