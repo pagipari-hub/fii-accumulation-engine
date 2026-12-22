@@ -106,16 +106,27 @@ def select_cm_security_master(catalog: dict) -> dict:
         if not isinstance(record, dict):
             continue
         label = _clean_text(str(record.get("displayName", ""))).casefold()
+        tokens = set(re.findall(r"[a-z0-9]+", label))
         if (
-            "mii" in label
-            and "security file" in label
-            and "nse listed securities" in label
-            and "nse and bse" not in label
+            {"mii", "security", "file", "nse", "listed"}.issubset(tokens)
+            and not {"bse", "exclusive"}.issubset(tokens)
         ):
             matches.append(record)
     if len(matches) != 1:
+        observed = [
+            {
+                "fileKey": record.get("fileKey"),
+                "displayName": _clean_text(str(record.get("displayName", ""))),
+                "fileActlName": record.get("fileActlName"),
+            }
+            for record in catalog["CurrentDay"]
+            if isinstance(record, dict)
+            and ("security" in str(record.get("displayName", "")).casefold()
+                 or "mii" in str(record.get("displayName", "")).casefold())
+        ][:20]
         raise ValueError(
-            f"expected exactly one NSE-listed CM MII security master; found {len(matches)}"
+            "expected exactly one NSE-listed CM MII security master; "
+            f"found {len(matches)}; observed_candidates={json.dumps(observed, ensure_ascii=False)}"
         )
     return _validate_report_record(matches[0], "nse_cm_security_master", current_date)
 
