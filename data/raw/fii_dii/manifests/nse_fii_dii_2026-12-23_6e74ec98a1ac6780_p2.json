@@ -1,0 +1,26 @@
+{
+  "dataset": "nse_fii_dii_cash_activity",
+  "publisher": "National Stock Exchange of India",
+  "reference_url": "https://www.nseindia.com/reports/fii-dii",
+  "api_url": "https://www.nseindia.com/api/fiidiiTradeReact",
+  "trade_date": "2026-12-23",
+  "scope": "NSE_only",
+  "segment": "capital_market",
+  "retrieved_at_utc": "2026-12-23T19:57:16Z",
+  "publication_status": {
+    "DII": "exchange_reported",
+    "FII/FPI": "provisional"
+  },
+  "raw_response_path": "data/raw/fii_dii/nse_fii_dii_f5d197f222ab4aee.json",
+  "raw_response_sha256": "f5d197f222ab4aeebdd21b87dabf36e2af16448bb714149969e324212a02c661",
+  "snapshot_path": "data/snapshots/fii_dii/nse_fii_dii_2026-12-23_6e74ec98a1ac6780_p2.csv",
+  "snapshot_sha256": "6e74ec98a1ac678071bd235df62f1c9582daceb92fd37751b87e08ad6d03c72b",
+  "row_count": 2,
+  "parser_version": 2,
+  "source_notes": [
+    "NSE-only capital-market segment; do not mix with the combined NSE/BSE/MSEI series.",
+    "FII/FPI data is provisional and may change after custodial confirmation and modifications.",
+    "Expiry-day physical-settlement obligations may be included in FII/FPI data.",
+    "Final FPI data must be sourced separately from NSDL/CDSL."
+  ]
+}
