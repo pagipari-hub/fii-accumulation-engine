@@ -1,61 +1,59 @@
 {
   "dataset": "nifty500_blended_fpi_accumulation_evidence_matrix",
   "parser_version": 1,
-  "as_of_trade_date": "2026-12-24",
-  "output_csv_sha256": "e508ac464d73f44edd745831a4d8c384274ea248370128502da75bbc1be51b66",
+  "as_of_trade_date": "2026-12-28",
+  "output_csv_sha256": "61439b88bfb494d27892f85ce0bcd65f364febb331a66a1ad9dc6f0553844a88",
   "source_hashes": {
-    "universe": "17886adbb366f169450afe4e91e618eea8f3bf5f994bb61407483860e10b305d",
-    "daily_stock_features": "a5c8a23e2d0082af16b2f4b8db3b18265672996dbea528af6d84b2c36cb1abbf",
-    "historical_stock_features": "5bd909d280133ae1bd805084800e1edcf8880c4163212ed42add603566c0eaef",
-    "fpi_deal_stock_summary": "4cb43bd94977c5ea1b5ffb8f85fd28346569335ff60b69fcd694df3800a3eaad",
-    "cdsl_registry_snapshot": "3a2074cf4f8beac807118479509105657d0bfc66863de75e69180e7af152a412",
-    "shareholding_ownership": "bb4769b566d4e697a8726e28c9d0e356e9befd756af4d074787236e9940cb4d0",
-    "market_flow_history": "83f87c4f66da8dac4085d738f93c244c0d1b3734368e0c8d948caf88a123e574",
-    "participant_derivatives_history": "b68fb9d0c6ffa9db51a1c4741a54fbe11e0f3bdcc8d5ff7bd05be3d95077a390"
+    "universe": "a1f50c3e54ada949e29a9dadcf48ca0fec894051647037d109ad6bde00611778",
+    "daily_stock_features": "8a78ee8de980f527b0289d2869d5c3fdac70b4ae494261f946d683b1a35acdd0",
+    "historical_stock_features": "868f93c1587e33bec8c51f8c906ff80394dc59f667c3869cee3b76075e5a5db5",
+    "fpi_deal_stock_summary": "90b2fd8375f0e8a25cddff4c366173e0a2840443aee7d383495b08a0c418e53b",
+    "cdsl_registry_snapshot": "ddaa77acf4aa973fe4eb8981b04ada4fbdf1095452f8c0db6ddf6f3b61465c04",
+    "shareholding_ownership": "7ae063b1adb48bc50029eccb85a9ca76c01da12310bbef08fd5785aa33cf4c9b",
+    "market_flow_history": "076d870a29d98493d98202a86677bba3f2447a1de6eb89f51766aa5089ab8360",
+    "participant_derivatives_history": "b685d9e1b96ddc08275512edcae310e5f06b434f61363e963a8f2e7bd8653368"
   },
   "deal_trade_date_window": [
-    "2026-12-17",
-    "2026-12-24"
+    "2026-12-21",
+    "2026-12-28"
   ],
-  "registry_snapshot_date": "2026-12-26",
-  "registry_snapshot_sha256": "3a2074cf4f8beac807118479509105657d0bfc66863de75e69180e7af152a412",
+  "registry_snapshot_date": "2026-12-29",
+  "registry_snapshot_sha256": "ddaa77acf4aa973fe4eb8981b04ada4fbdf1095452f8c0db6ddf6f3b61465c04",
   "ownership_reporting_date": "2026-09-30",
-  "universe_snapshot_manifest_path": "data/snapshots/universe/nifty500_17886adbb366f169.json",
-  "snapshot_identity_sha256": "bc31c9dd18000add1f7cafb38e2121e93651a2123b0969fa92c87e2556a40143",
+  "universe_snapshot_manifest_path": "data/snapshots/universe/nifty500_a1f50c3e54ada949.json",
+  "snapshot_identity_sha256": "60353a7cec2da6430cf7844d8a611f20c1177a216d70040ce2613627f121ea8b",
   "status": "complete",
-  "generated_at_utc": "2026-12-25T23:15:20.231379+00:00",
+  "generated_at_utc": "2026-12-29T02:07:49.323143+00:00",
   "stock_count": 500,
-  "direct_fpi_client_gross_buy_candidate_count": 5,
+  "direct_fpi_client_gross_buy_candidate_count": 3,
   "grade_1_count": 0,
-  "grade_2_count": 5,
+  "grade_2_count": 3,
   "ownership_parsed_verified_count": 0,
   "ownership_coverage_pct": 0.0,
   "ownership_status_counts": {
-    "isin_mismatch": 143,
-    "verified_identity_filing_not_parsed": 349,
+    "isin_mismatch": 144,
+    "verified_identity_filing_not_parsed": 348,
     "not_found_in_current_master": 5,
     "identity_unverified": 3
   },
   "daily_join_status_counts": {
-    "isin_exact": 499,
-    "isin_mismatch": 1
+    "isin_exact": 500
   },
   "historical_join_status_counts": {
-    "isin_exact": 499,
-    "isin_mismatch": 1
+    "isin_exact": 500
   },
   "deal_status_counts": {
-    "no_disclosed_deal_in_available_snapshots": 482,
-    "observed_disclosed_deals": 13,
+    "no_disclosed_deal_in_available_snapshots": 486,
+    "observed_disclosed_deals": 9,
     "deal_records_present_but_universe_join_unverified": 5
   },
   "registry_temporal_boundary": "CDSL registry snapshot is after the deal window; registration start dates are not published, so earlier trade-date registration is unverified.",
-  "universe_snapshot_retrieved_at_utc": "2026-12-07T15:31:06.228970+00:00",
+  "universe_snapshot_retrieved_at_utc": "2026-12-28T13:15:27.718966+00:00",
   "universe_snapshot_freshness_statement": "Data as on last trading day of the previous month",
   "universe_effective_date_status": "monthly page statement; exact constituent effective date not supplied here",
-  "daily_stock_history_sessions": 68,
-  "daily_stock_history_as_of": "2026-12-24",
-  "market_flow_session_count": 30,
+  "daily_stock_history_sessions": 69,
+  "daily_stock_history_as_of": "2026-12-28",
+  "market_flow_session_count": 31,
   "market_flow_window_statuses": [
     {
       "category": "FII/FPI",
@@ -84,18 +82,18 @@
     {
       "category": "FII/FPI",
       "window_sessions": 60,
-      "sessions_available": 30,
+      "sessions_available": 31,
       "status": "insufficient_history"
     },
     {
       "category": "DII",
       "window_sessions": 60,
-      "sessions_available": 30,
+      "sessions_available": 31,
       "status": "insufficient_history"
     }
   ],
-  "participant_oi_session_count": 9,
-  "participant_volume_session_count": 9,
+  "participant_oi_session_count": 10,
+  "participant_volume_session_count": 10,
   "participant_derivatives_window_statuses": [
     {
       "dataset": "participant_oi",
@@ -632,7 +630,7 @@
       "option_type": "",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -643,7 +641,7 @@
       "option_type": "",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -654,7 +652,7 @@
       "option_type": "call",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -665,7 +663,7 @@
       "option_type": "call",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -676,7 +674,7 @@
       "option_type": "put",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -687,7 +685,7 @@
       "option_type": "put",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -698,7 +696,7 @@
       "option_type": "",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -709,7 +707,7 @@
       "option_type": "",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -720,7 +718,7 @@
       "option_type": "call",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -731,7 +729,7 @@
       "option_type": "call",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -742,7 +740,7 @@
       "option_type": "put",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -753,7 +751,7 @@
       "option_type": "put",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -764,7 +762,7 @@
       "option_type": "",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -775,7 +773,7 @@
       "option_type": "",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -786,7 +784,7 @@
       "option_type": "call",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -797,7 +795,7 @@
       "option_type": "call",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -808,7 +806,7 @@
       "option_type": "put",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -819,7 +817,7 @@
       "option_type": "put",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -830,7 +828,7 @@
       "option_type": "",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -841,7 +839,7 @@
       "option_type": "",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -852,7 +850,7 @@
       "option_type": "call",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -863,7 +861,7 @@
       "option_type": "call",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -874,7 +872,7 @@
       "option_type": "put",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -885,7 +883,7 @@
       "option_type": "put",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -896,7 +894,7 @@
       "option_type": "",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -907,7 +905,7 @@
       "option_type": "",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -918,7 +916,7 @@
       "option_type": "call",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -929,7 +927,7 @@
       "option_type": "call",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -940,7 +938,7 @@
       "option_type": "put",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -951,7 +949,7 @@
       "option_type": "put",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -962,7 +960,7 @@
       "option_type": "",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -973,7 +971,7 @@
       "option_type": "",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -984,7 +982,7 @@
       "option_type": "call",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -995,7 +993,7 @@
       "option_type": "call",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1006,7 +1004,7 @@
       "option_type": "put",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1017,7 +1015,7 @@
       "option_type": "put",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1028,7 +1026,7 @@
       "option_type": "",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1039,7 +1037,7 @@
       "option_type": "",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1050,7 +1048,7 @@
       "option_type": "call",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1061,7 +1059,7 @@
       "option_type": "call",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1072,7 +1070,7 @@
       "option_type": "put",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1083,7 +1081,7 @@
       "option_type": "put",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1094,7 +1092,7 @@
       "option_type": "",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1105,7 +1103,7 @@
       "option_type": "",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1116,7 +1114,7 @@
       "option_type": "call",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1127,7 +1125,7 @@
       "option_type": "call",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1138,7 +1136,7 @@
       "option_type": "put",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1149,7 +1147,7 @@
       "option_type": "put",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1160,7 +1158,7 @@
       "option_type": "",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1171,7 +1169,7 @@
       "option_type": "",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1182,7 +1180,7 @@
       "option_type": "call",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1193,7 +1191,7 @@
       "option_type": "call",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1204,7 +1202,7 @@
       "option_type": "put",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1215,7 +1213,7 @@
       "option_type": "put",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1226,7 +1224,7 @@
       "option_type": "",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1237,7 +1235,7 @@
       "option_type": "",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1248,7 +1246,7 @@
       "option_type": "call",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1259,7 +1257,7 @@
       "option_type": "call",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1270,7 +1268,7 @@
       "option_type": "put",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1281,7 +1279,7 @@
       "option_type": "put",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1292,7 +1290,7 @@
       "option_type": "",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1303,7 +1301,7 @@
       "option_type": "",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1314,7 +1312,7 @@
       "option_type": "call",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1325,7 +1323,7 @@
       "option_type": "call",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1336,7 +1334,7 @@
       "option_type": "put",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1347,7 +1345,7 @@
       "option_type": "put",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1358,7 +1356,7 @@
       "option_type": "",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1369,7 +1367,7 @@
       "option_type": "",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1380,7 +1378,7 @@
       "option_type": "call",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1391,7 +1389,7 @@
       "option_type": "call",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1402,7 +1400,7 @@
       "option_type": "put",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1413,7 +1411,7 @@
       "option_type": "put",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1424,7 +1422,7 @@
       "option_type": "",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1435,7 +1433,7 @@
       "option_type": "",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1446,7 +1444,7 @@
       "option_type": "call",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1457,7 +1455,7 @@
       "option_type": "call",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1468,7 +1466,7 @@
       "option_type": "put",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1479,7 +1477,7 @@
       "option_type": "put",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1490,7 +1488,7 @@
       "option_type": "",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1501,7 +1499,7 @@
       "option_type": "",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1512,7 +1510,7 @@
       "option_type": "call",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1523,7 +1521,7 @@
       "option_type": "call",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1534,7 +1532,7 @@
       "option_type": "put",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1545,7 +1543,7 @@
       "option_type": "put",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1556,7 +1554,7 @@
       "option_type": "",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1567,7 +1565,7 @@
       "option_type": "",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1578,7 +1576,7 @@
       "option_type": "call",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1589,7 +1587,7 @@
       "option_type": "call",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1600,7 +1598,7 @@
       "option_type": "put",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1611,7 +1609,7 @@
       "option_type": "put",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1622,7 +1620,7 @@
       "option_type": "",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1633,7 +1631,7 @@
       "option_type": "",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1644,7 +1642,7 @@
       "option_type": "call",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1655,7 +1653,7 @@
       "option_type": "call",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1666,7 +1664,7 @@
       "option_type": "put",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -1677,7 +1675,7 @@
       "option_type": "put",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2216,7 +2214,7 @@
       "option_type": "",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2227,7 +2225,7 @@
       "option_type": "",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2238,7 +2236,7 @@
       "option_type": "call",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2249,7 +2247,7 @@
       "option_type": "call",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2260,7 +2258,7 @@
       "option_type": "put",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2271,7 +2269,7 @@
       "option_type": "put",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2282,7 +2280,7 @@
       "option_type": "",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2293,7 +2291,7 @@
       "option_type": "",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2304,7 +2302,7 @@
       "option_type": "call",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2315,7 +2313,7 @@
       "option_type": "call",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2326,7 +2324,7 @@
       "option_type": "put",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2337,7 +2335,7 @@
       "option_type": "put",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2348,7 +2346,7 @@
       "option_type": "",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2359,7 +2357,7 @@
       "option_type": "",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2370,7 +2368,7 @@
       "option_type": "call",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2381,7 +2379,7 @@
       "option_type": "call",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2392,7 +2390,7 @@
       "option_type": "put",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2403,7 +2401,7 @@
       "option_type": "put",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2414,7 +2412,7 @@
       "option_type": "",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2425,7 +2423,7 @@
       "option_type": "",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2436,7 +2434,7 @@
       "option_type": "call",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2447,7 +2445,7 @@
       "option_type": "call",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2458,7 +2456,7 @@
       "option_type": "put",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2469,7 +2467,7 @@
       "option_type": "put",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2480,7 +2478,7 @@
       "option_type": "",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2491,7 +2489,7 @@
       "option_type": "",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2502,7 +2500,7 @@
       "option_type": "call",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2513,7 +2511,7 @@
       "option_type": "call",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2524,7 +2522,7 @@
       "option_type": "put",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2535,7 +2533,7 @@
       "option_type": "put",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2546,7 +2544,7 @@
       "option_type": "",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2557,7 +2555,7 @@
       "option_type": "",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2568,7 +2566,7 @@
       "option_type": "call",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2579,7 +2577,7 @@
       "option_type": "call",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2590,7 +2588,7 @@
       "option_type": "put",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2601,7 +2599,7 @@
       "option_type": "put",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2612,7 +2610,7 @@
       "option_type": "",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2623,7 +2621,7 @@
       "option_type": "",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2634,7 +2632,7 @@
       "option_type": "call",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2645,7 +2643,7 @@
       "option_type": "call",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2656,7 +2654,7 @@
       "option_type": "put",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2667,7 +2665,7 @@
       "option_type": "put",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2678,7 +2676,7 @@
       "option_type": "",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2689,7 +2687,7 @@
       "option_type": "",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2700,7 +2698,7 @@
       "option_type": "call",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2711,7 +2709,7 @@
       "option_type": "call",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2722,7 +2720,7 @@
       "option_type": "put",
       "source_side": "long",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2733,7 +2731,7 @@
       "option_type": "put",
       "source_side": "short",
       "window_sessions": 20,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2744,7 +2742,7 @@
       "option_type": "",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2755,7 +2753,7 @@
       "option_type": "",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2766,7 +2764,7 @@
       "option_type": "call",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2777,7 +2775,7 @@
       "option_type": "call",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2788,7 +2786,7 @@
       "option_type": "put",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2799,7 +2797,7 @@
       "option_type": "put",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2810,7 +2808,7 @@
       "option_type": "",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2821,7 +2819,7 @@
       "option_type": "",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2832,7 +2830,7 @@
       "option_type": "call",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2843,7 +2841,7 @@
       "option_type": "call",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2854,7 +2852,7 @@
       "option_type": "put",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2865,7 +2863,7 @@
       "option_type": "put",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2876,7 +2874,7 @@
       "option_type": "",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2887,7 +2885,7 @@
       "option_type": "",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2898,7 +2896,7 @@
       "option_type": "call",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2909,7 +2907,7 @@
       "option_type": "call",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2920,7 +2918,7 @@
       "option_type": "put",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2931,7 +2929,7 @@
       "option_type": "put",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2942,7 +2940,7 @@
       "option_type": "",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2953,7 +2951,7 @@
       "option_type": "",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2964,7 +2962,7 @@
       "option_type": "call",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2975,7 +2973,7 @@
       "option_type": "call",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2986,7 +2984,7 @@
       "option_type": "put",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -2997,7 +2995,7 @@
       "option_type": "put",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -3008,7 +3006,7 @@
       "option_type": "",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -3019,7 +3017,7 @@
       "option_type": "",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -3030,7 +3028,7 @@
       "option_type": "call",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -3041,7 +3039,7 @@
       "option_type": "call",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -3052,7 +3050,7 @@
       "option_type": "put",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -3063,7 +3061,7 @@
       "option_type": "put",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -3074,7 +3072,7 @@
       "option_type": "",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -3085,7 +3083,7 @@
       "option_type": "",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -3096,7 +3094,7 @@
       "option_type": "call",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -3107,7 +3105,7 @@
       "option_type": "call",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -3118,7 +3116,7 @@
       "option_type": "put",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -3129,7 +3127,7 @@
       "option_type": "put",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -3140,7 +3138,7 @@
       "option_type": "",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -3151,7 +3149,7 @@
       "option_type": "",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -3162,7 +3160,7 @@
       "option_type": "call",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -3173,7 +3171,7 @@
       "option_type": "call",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -3184,7 +3182,7 @@
       "option_type": "put",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -3195,7 +3193,7 @@
       "option_type": "put",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -3206,7 +3204,7 @@
       "option_type": "",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -3217,7 +3215,7 @@
       "option_type": "",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -3228,7 +3226,7 @@
       "option_type": "call",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -3239,7 +3237,7 @@
       "option_type": "call",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -3250,7 +3248,7 @@
       "option_type": "put",
       "source_side": "long",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     },
@@ -3261,14 +3259,14 @@
       "option_type": "put",
       "source_side": "short",
       "window_sessions": 60,
-      "sessions_available": 9,
+      "sessions_available": 10,
       "scope": "participant_category_aggregate_not_stock_specific",
       "status": "insufficient_history"
     }
   ],
   "composite_score_status": "not_scored_independent_evidence_dimensions_only",
-  "snapshot_path": "data/snapshots/fpi_evidence_blend/fpi_evidence_matrix_20261224_e508ac464d73f44e.csv",
-  "snapshot_manifest_path": "data/snapshots/fpi_evidence_blend/fpi_evidence_matrix_20261224_e508ac464d73_bc31c9dd1800.json",
+  "snapshot_path": "data/snapshots/fpi_evidence_blend/fpi_evidence_matrix_20261228_61439b88bfb494d2.csv",
+  "snapshot_manifest_path": "data/snapshots/fpi_evidence_blend/fpi_evidence_matrix_20261228_61439b88bfb4_60353a7cec2d.json",
   "limitations": [
     "No composite score is issued; independent evidence dimensions are preserved without arbitrary weights.",
     "A named bulk/block client match is not complete FPI trading flow and does not establish beneficial ownership.",
