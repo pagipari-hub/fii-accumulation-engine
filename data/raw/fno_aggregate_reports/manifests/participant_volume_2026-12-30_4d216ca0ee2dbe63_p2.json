@@ -1,0 +1,795 @@
+{
+  "dataset": "participant_volume",
+  "publisher": "National Stock Exchange of India",
+  "reference_url": "https://www.nseindia.com/all-reports-derivatives",
+  "report_key": "FO-PARTICIPANTWISE-TRADING-VOL",
+  "display_name": "F&O-Participant wise Trading Volumes (csv)",
+  "catalogue_group": "CurrentDay",
+  "trading_date": "2026-12-30",
+  "filename": "fao_participant_vol_30122026.csv",
+  "download_url": "https://nsearchives.nseindia.in/content/nsccl/fao_participant_vol_30122026.csv",
+  "reported_file_size": "0.96 KB",
+  "file_position": 12,
+  "file_hash_key": "FO-PARTICIPANTWISE-TRADING-VOL-2",
+  "attribution_scope": "participant_category_aggregate_not_stock_specific",
+  "retrieved_at_utc": "2026-12-30T21:58:54Z",
+  "raw_path": "data/raw/fno_aggregate_reports/2026-12-30_4d216ca0ee2dbe63_fao_participant_vol_30122026.csv",
+  "raw_bytes": 981,
+  "raw_sha256": "4d216ca0ee2dbe632c3b519f9302b1c2b294ecfa891fe98e7a265ef22c002d52",
+  "processed_path": "data/processed/fno_aggregate_reports/participant_volume_2026-12-30_4d216ca0ee2dbe63_p2.csv",
+  "processed_sha256": "0cb2718311efcde92cadc1ba4bfbd5499d86bb915d77994c878bfab4c19fe025",
+  "snapshot_path": "data/snapshots/fno_aggregate_reports/participant_volume_2026-12-30_0cb2718311efcde9_p2.csv",
+  "snapshot_sha256": "0cb2718311efcde92cadc1ba4bfbd5499d86bb915d77994c878bfab4c19fe025",
+  "normalized_row_count": 48,
+  "inspection": {
+    "format": "csv",
+    "title": "Participant wise Trading Volume (no. of contracts) in Equity Derivatives as on Dec 30, 2026",
+    "trade_date_in_title": "2026-12-30",
+    "units_as_labelled": "number_of_contracts",
+    "row_count": 5,
+    "participant_categories": [
+      "Client",
+      "DII",
+      "FII",
+      "Pro",
+      "TOTAL"
+    ],
+    "column_count": 15,
+    "columns": [
+      "Client Type",
+      "Future Index Long",
+      "Future Index Short",
+      "Future Stock Long",
+      "Future Stock Short",
+      "Option Index Call Long",
+      "Option Index Put Long",
+      "Option Index Call Short",
+      "Option Index Put Short",
+      "Option Stock Call Long",
+      "Option Stock Put Long",
+      "Option Stock Call Short",
+      "Option Stock Put Short",
+      "Total Long Contracts",
+      "Total Short Contracts"
+    ],
+    "header_sha256": "18f3a9d408c28f7a328ddf2fd3b30777cc0d9d1010d58628587e88fd9a84d3ec",
+    "participant_rows": [
+      {
+        "participant_category": "Client",
+        "Future Index Long": 66502,
+        "Future Index Short": 60366,
+        "Future Stock Long": 324473,
+        "Future Stock Short": 341074,
+        "Option Index Call Long": 16081051,
+        "Option Index Put Long": 18211380,
+        "Option Index Call Short": 15903902,
+        "Option Index Put Short": 18228663,
+        "Option Stock Call Long": 1003712,
+        "Option Stock Put Long": 492678,
+        "Option Stock Call Short": 904281,
+        "Option Stock Put Short": 537311,
+        "Total Long Contracts": 36179796,
+        "Total Short Contracts": 35975597
+      },
+      {
+        "participant_category": "DII",
+        "Future Index Long": 959,
+        "Future Index Short": 0,
+        "Future Stock Long": 123262,
+        "Future Stock Short": 159978,
+        "Option Index Call Long": 5703,
+        "Option Index Put Long": 1585,
+        "Option Index Call Short": 968,
+        "Option Index Put Short": 1590,
+        "Option Stock Call Long": 2629,
+        "Option Stock Put Long": 1735,
+        "Option Stock Call Short": 60170,
+        "Option Stock Put Short": 6320,
+        "Total Long Contracts": 135873,
+        "Total Short Contracts": 229026
+      },
+      {
+        "participant_category": "FII",
+        "Future Index Long": 12577,
+        "Future Index Short": 17973,
+        "Future Stock Long": 342133,
+        "Future Stock Short": 297481,
+        "Option Index Call Long": 2890707,
+        "Option Index Put Long": 3187616,
+        "Option Index Call Short": 2965441,
+        "Option Index Put Short": 3160034,
+        "Option Stock Call Long": 155447,
+        "Option Stock Put Long": 123718,
+        "Option Stock Call Short": 165461,
+        "Option Stock Put Short": 127291,
+        "Total Long Contracts": 6712198,
+        "Total Short Contracts": 6733681
+      },
+      {
+        "participant_category": "Pro",
+        "Future Index Long": 32637,
+        "Future Index Short": 34336,
+        "Future Stock Long": 443451,
+        "Future Stock Short": 434786,
+        "Option Index Call Long": 18103735,
+        "Option Index Put Long": 18451961,
+        "Option Index Call Short": 18210885,
+        "Option Index Put Short": 18462255,
+        "Option Stock Call Long": 1924002,
+        "Option Stock Put Long": 1348618,
+        "Option Stock Call Short": 1955878,
+        "Option Stock Put Short": 1295827,
+        "Total Long Contracts": 40304404,
+        "Total Short Contracts": 40393967
+      }
+    ],
+    "reported_total_row": {
+      "participant_category": "TOTAL",
+      "Future Index Long": 112675,
+      "Future Index Short": 112675,
+      "Future Stock Long": 1233319,
+      "Future Stock Short": 1233319,
+      "Option Index Call Long": 37081196,
+      "Option Index Put Long": 39852542,
+      "Option Index Call Short": 37081196,
+      "Option Index Put Short": 39852542,
+      "Option Stock Call Long": 3085790,
+      "Option Stock Put Long": 1966749,
+      "Option Stock Call Short": 3085790,
+      "Option Stock Put Short": 1966749,
+      "Total Long Contracts": 83332271,
+      "Total Short Contracts": 83332271
+    },
+    "reconciliation": {
+      "status": "exact_match",
+      "max_absolute_difference": 0,
+      "column_totals": {
+        "Future Index Long": {
+          "participant_sum": 112675,
+          "reported_total": 112675,
+          "difference": 0
+        },
+        "Future Index Short": {
+          "participant_sum": 112675,
+          "reported_total": 112675,
+          "difference": 0
+        },
+        "Future Stock Long": {
+          "participant_sum": 1233319,
+          "reported_total": 1233319,
+          "difference": 0
+        },
+        "Future Stock Short": {
+          "participant_sum": 1233319,
+          "reported_total": 1233319,
+          "difference": 0
+        },
+        "Option Index Call Long": {
+          "participant_sum": 37081196,
+          "reported_total": 37081196,
+          "difference": 0
+        },
+        "Option Index Put Long": {
+          "participant_sum": 39852542,
+          "reported_total": 39852542,
+          "difference": 0
+        },
+        "Option Index Call Short": {
+          "participant_sum": 37081196,
+          "reported_total": 37081196,
+          "difference": 0
+        },
+        "Option Index Put Short": {
+          "participant_sum": 39852542,
+          "reported_total": 39852542,
+          "difference": 0
+        },
+        "Option Stock Call Long": {
+          "participant_sum": 3085790,
+          "reported_total": 3085790,
+          "difference": 0
+        },
+        "Option Stock Put Long": {
+          "participant_sum": 1966749,
+          "reported_total": 1966749,
+          "difference": 0
+        },
+        "Option Stock Call Short": {
+          "participant_sum": 3085790,
+          "reported_total": 3085790,
+          "difference": 0
+        },
+        "Option Stock Put Short": {
+          "participant_sum": 1966749,
+          "reported_total": 1966749,
+          "difference": 0
+        },
+        "Total Long Contracts": {
+          "participant_sum": 83332271,
+          "reported_total": 83332271,
+          "difference": 0
+        },
+        "Total Short Contracts": {
+          "participant_sum": 83332271,
+          "reported_total": 83332271,
+          "difference": 0
+        }
+      },
+      "row_component_totals": {
+        "Client": {
+          "long_component_sum": 36179796,
+          "reported_total_long": 36179796,
+          "long_difference": 0,
+          "short_component_sum": 35975597,
+          "reported_total_short": 35975597,
+          "short_difference": 0
+        },
+        "DII": {
+          "long_component_sum": 135873,
+          "reported_total_long": 135873,
+          "long_difference": 0,
+          "short_component_sum": 229026,
+          "reported_total_short": 229026,
+          "short_difference": 0
+        },
+        "FII": {
+          "long_component_sum": 6712198,
+          "reported_total_long": 6712198,
+          "long_difference": 0,
+          "short_component_sum": 6733681,
+          "reported_total_short": 6733681,
+          "short_difference": 0
+        },
+        "Pro": {
+          "long_component_sum": 40304404,
+          "reported_total_long": 40304404,
+          "long_difference": 0,
+          "short_component_sum": 40393967,
+          "reported_total_short": 40393967,
+          "short_difference": 0
+        },
+        "TOTAL": {
+          "long_component_sum": 83332271,
+          "reported_total_long": 83332271,
+          "long_difference": 0,
+          "short_component_sum": 83332271,
+          "reported_total_short": 83332271,
+          "short_difference": 0
+        }
+      }
+    },
+    "normalized_records": [
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "Client",
+        "instrument_group": "index_futures",
+        "option_type": "",
+        "source_side": "long",
+        "contracts": 66502
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "Client",
+        "instrument_group": "index_futures",
+        "option_type": "",
+        "source_side": "short",
+        "contracts": 60366
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "Client",
+        "instrument_group": "stock_futures",
+        "option_type": "",
+        "source_side": "long",
+        "contracts": 324473
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "Client",
+        "instrument_group": "stock_futures",
+        "option_type": "",
+        "source_side": "short",
+        "contracts": 341074
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "Client",
+        "instrument_group": "index_options",
+        "option_type": "call",
+        "source_side": "long",
+        "contracts": 16081051
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "Client",
+        "instrument_group": "index_options",
+        "option_type": "put",
+        "source_side": "long",
+        "contracts": 18211380
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "Client",
+        "instrument_group": "index_options",
+        "option_type": "call",
+        "source_side": "short",
+        "contracts": 15903902
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "Client",
+        "instrument_group": "index_options",
+        "option_type": "put",
+        "source_side": "short",
+        "contracts": 18228663
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "Client",
+        "instrument_group": "stock_options",
+        "option_type": "call",
+        "source_side": "long",
+        "contracts": 1003712
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "Client",
+        "instrument_group": "stock_options",
+        "option_type": "put",
+        "source_side": "long",
+        "contracts": 492678
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "Client",
+        "instrument_group": "stock_options",
+        "option_type": "call",
+        "source_side": "short",
+        "contracts": 904281
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "Client",
+        "instrument_group": "stock_options",
+        "option_type": "put",
+        "source_side": "short",
+        "contracts": 537311
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "DII",
+        "instrument_group": "index_futures",
+        "option_type": "",
+        "source_side": "long",
+        "contracts": 959
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "DII",
+        "instrument_group": "index_futures",
+        "option_type": "",
+        "source_side": "short",
+        "contracts": 0
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "DII",
+        "instrument_group": "stock_futures",
+        "option_type": "",
+        "source_side": "long",
+        "contracts": 123262
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "DII",
+        "instrument_group": "stock_futures",
+        "option_type": "",
+        "source_side": "short",
+        "contracts": 159978
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "DII",
+        "instrument_group": "index_options",
+        "option_type": "call",
+        "source_side": "long",
+        "contracts": 5703
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "DII",
+        "instrument_group": "index_options",
+        "option_type": "put",
+        "source_side": "long",
+        "contracts": 1585
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "DII",
+        "instrument_group": "index_options",
+        "option_type": "call",
+        "source_side": "short",
+        "contracts": 968
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "DII",
+        "instrument_group": "index_options",
+        "option_type": "put",
+        "source_side": "short",
+        "contracts": 1590
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "DII",
+        "instrument_group": "stock_options",
+        "option_type": "call",
+        "source_side": "long",
+        "contracts": 2629
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "DII",
+        "instrument_group": "stock_options",
+        "option_type": "put",
+        "source_side": "long",
+        "contracts": 1735
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "DII",
+        "instrument_group": "stock_options",
+        "option_type": "call",
+        "source_side": "short",
+        "contracts": 60170
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "DII",
+        "instrument_group": "stock_options",
+        "option_type": "put",
+        "source_side": "short",
+        "contracts": 6320
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "FII",
+        "instrument_group": "index_futures",
+        "option_type": "",
+        "source_side": "long",
+        "contracts": 12577
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "FII",
+        "instrument_group": "index_futures",
+        "option_type": "",
+        "source_side": "short",
+        "contracts": 17973
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "FII",
+        "instrument_group": "stock_futures",
+        "option_type": "",
+        "source_side": "long",
+        "contracts": 342133
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "FII",
+        "instrument_group": "stock_futures",
+        "option_type": "",
+        "source_side": "short",
+        "contracts": 297481
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "FII",
+        "instrument_group": "index_options",
+        "option_type": "call",
+        "source_side": "long",
+        "contracts": 2890707
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "FII",
+        "instrument_group": "index_options",
+        "option_type": "put",
+        "source_side": "long",
+        "contracts": 3187616
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "FII",
+        "instrument_group": "index_options",
+        "option_type": "call",
+        "source_side": "short",
+        "contracts": 2965441
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "FII",
+        "instrument_group": "index_options",
+        "option_type": "put",
+        "source_side": "short",
+        "contracts": 3160034
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "FII",
+        "instrument_group": "stock_options",
+        "option_type": "call",
+        "source_side": "long",
+        "contracts": 155447
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "FII",
+        "instrument_group": "stock_options",
+        "option_type": "put",
+        "source_side": "long",
+        "contracts": 123718
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "FII",
+        "instrument_group": "stock_options",
+        "option_type": "call",
+        "source_side": "short",
+        "contracts": 165461
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "FII",
+        "instrument_group": "stock_options",
+        "option_type": "put",
+        "source_side": "short",
+        "contracts": 127291
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "Pro",
+        "instrument_group": "index_futures",
+        "option_type": "",
+        "source_side": "long",
+        "contracts": 32637
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "Pro",
+        "instrument_group": "index_futures",
+        "option_type": "",
+        "source_side": "short",
+        "contracts": 34336
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "Pro",
+        "instrument_group": "stock_futures",
+        "option_type": "",
+        "source_side": "long",
+        "contracts": 443451
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "Pro",
+        "instrument_group": "stock_futures",
+        "option_type": "",
+        "source_side": "short",
+        "contracts": 434786
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "Pro",
+        "instrument_group": "index_options",
+        "option_type": "call",
+        "source_side": "long",
+        "contracts": 18103735
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "Pro",
+        "instrument_group": "index_options",
+        "option_type": "put",
+        "source_side": "long",
+        "contracts": 18451961
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "Pro",
+        "instrument_group": "index_options",
+        "option_type": "call",
+        "source_side": "short",
+        "contracts": 18210885
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "Pro",
+        "instrument_group": "index_options",
+        "option_type": "put",
+        "source_side": "short",
+        "contracts": 18462255
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "Pro",
+        "instrument_group": "stock_options",
+        "option_type": "call",
+        "source_side": "long",
+        "contracts": 1924002
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "Pro",
+        "instrument_group": "stock_options",
+        "option_type": "put",
+        "source_side": "long",
+        "contracts": 1348618
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "Pro",
+        "instrument_group": "stock_options",
+        "option_type": "call",
+        "source_side": "short",
+        "contracts": 1955878
+      },
+      {
+        "trade_date": "2026-12-30",
+        "dataset": "participant_volume",
+        "metric": "traded_contracts",
+        "unit": "contracts",
+        "participant_category": "Pro",
+        "instrument_group": "stock_options",
+        "option_type": "put",
+        "source_side": "short",
+        "contracts": 1295827
+      }
+    ]
+  },
+  "inspection_error": null,
+  "parser_stage": "normalized_contract_activity",
+  "parser_version": 2
+}
