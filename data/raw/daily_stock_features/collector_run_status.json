@@ -2,25 +2,25 @@
   "pipeline_status": "complete",
   "historical_features": {
     "status": "success",
-    "as_of_trade_date": "2026-12-30",
-    "daily_stock_session_count": 71,
-    "market_flow_session_count": 33,
-    "participant_oi_session_count": 12,
-    "participant_volume_session_count": 12,
+    "as_of_trade_date": "2026-12-31",
+    "daily_stock_session_count": 72,
+    "market_flow_session_count": 34,
+    "participant_oi_session_count": 13,
+    "participant_volume_session_count": 13,
     "windows_sessions": [
       5,
       20,
       60
     ]
   },
-  "generated_at_utc": "2026-12-30T22:52:19.174803+00:00",
+  "generated_at_utc": "2026-12-31T22:45:49.897538+00:00",
   "collectors": {
     "nifty500_universe": {
       "status": "success",
-      "started_at_utc": "2026-12-30T22:52:06.903656+00:00",
-      "completed_at_utc": "2026-12-30T22:52:08.282028+00:00",
+      "started_at_utc": "2026-12-31T22:45:36.065574+00:00",
+      "completed_at_utc": "2026-12-31T22:45:37.206377+00:00",
       "result": {
-        "retrieved_at_utc": "2026-12-30T22:52:08.281312+00:00",
+        "retrieved_at_utc": "2026-12-31T22:45:37.205486+00:00",
         "constituent_count": 500,
         "source_freshness_statement": "Data as on last trading day of the previous month",
         "raw_sha256": "853b5bdbe59ebb33d5813ba20bb4dd26ed1b8c38d90423b826cc6e4f79859cd4",
@@ -33,10 +33,10 @@
     },
     "nse_fo_underlyings": {
       "status": "success",
-      "started_at_utc": "2026-12-30T22:52:08.282476+00:00",
-      "completed_at_utc": "2026-12-30T22:52:09.393560+00:00",
+      "started_at_utc": "2026-12-31T22:45:37.206820+00:00",
+      "completed_at_utc": "2026-12-31T22:45:38.592594+00:00",
       "result": {
-        "retrieved_at_utc": "2026-12-30T22:52:09Z",
+        "retrieved_at_utc": "2026-12-31T22:45:38Z",
         "index_underlying_count": 6,
         "individual_stock_underlying_count": 224,
         "raw_sha256": "ecd632b789cdf9daccd1a5c84b18acc90ead7a8d2800aefb14e4739e15eac0c8",
@@ -48,7 +48,7 @@
         "current_manifest_path": "data/raw/fno_underlyings/fno_underlyings_current_manifest.json",
         "reconciliation": {
           "status": "pass",
-          "as_of_date_ist": "2026-12-31",
+          "as_of_date_ist": "2027-01-01",
           "current_individual_stock_count": 224,
           "tracker_symbols_checked": 149,
           "baseline_symbols_without_tracker_events": 135,
@@ -82,14 +82,14 @@
           "tracker_raw_sha256": "b68afc7963efc952689c2bfe178add92352d486f52d177fd454031a34bfa605d",
           "symbol_aliases_sha256": "d6a72ee7ea05ae3a34e827e4aac262c4d62bbe457a199cf9756db570612d45c8"
         },
-        "reconciliation_path": "data/snapshots/fno_underlyings/fno_tracker_reconciliation_20261231_9bc26a866730.json",
+        "reconciliation_path": "data/snapshots/fno_underlyings/fno_tracker_reconciliation_20270101_123e20368b2e.json",
         "reconciliation_current_path": "data/raw/fno_underlyings/fno_tracker_reconciliation_current.json"
       }
     },
     "nifty500_fno_status": {
       "status": "success",
-      "started_at_utc": "2026-12-30T22:52:09.394340+00:00",
-      "completed_at_utc": "2026-12-30T22:52:09.399653+00:00",
+      "started_at_utc": "2026-12-31T22:45:38.593571+00:00",
+      "completed_at_utc": "2026-12-31T22:45:38.599710+00:00",
       "result": {
         "counts": {
           "nifty500_count": 500,
@@ -107,15 +107,15 @@
     },
     "nse_fii_dii": {
       "status": "success",
-      "started_at_utc": "2026-12-30T22:52:09.400095+00:00",
-      "completed_at_utc": "2026-12-30T22:52:10.261252+00:00",
+      "started_at_utc": "2026-12-31T22:45:38.600122+00:00",
+      "completed_at_utc": "2026-12-31T22:45:39.511065+00:00",
       "result": {
         "dataset": "nse_fii_dii_cash_activity",
         "publisher": "National Stock Exchange of India",
-        "retrieved_at_utc": "2026-12-30T22:52:10Z",
-        "raw_response_path": "data/raw/fii_dii/nse_fii_dii_7a93be6a08385a29.json",
-        "raw_response_sha256": "7a93be6a08385a292d7a80c5eeb99450311798eec8df9f8456c062a01ea761c4",
-        "raw_response_bytes": 217,
+        "retrieved_at_utc": "2026-12-31T22:45:39Z",
+        "raw_response_path": "data/raw/fii_dii/nse_fii_dii_329213844eefbc7f.json",
+        "raw_response_sha256": "329213844eefbc7fa371f02a69c9af9ca6a05d56d93bf21a89c004f1a615b616",
+        "raw_response_bytes": 214,
         "scope": "NSE_only",
         "segment": "capital_market",
         "snapshots_count": 1
@@ -123,14 +123,14 @@
     },
     "nse_cash_market": {
       "status": "success",
-      "started_at_utc": "2026-12-30T22:52:10.261399+00:00",
-      "completed_at_utc": "2026-12-30T22:52:11.792812+00:00",
+      "started_at_utc": "2026-12-31T22:45:39.511228+00:00",
+      "completed_at_utc": "2026-12-31T22:45:43.041627+00:00",
       "result": {
         "publisher": "National Stock Exchange of India",
-        "retrieved_at_utc": "2026-12-30T22:52:11Z",
-        "catalogue_current_date": "30-Dec-2026",
-        "catalogue_previous_date": "29-Dec-2026",
-        "trade_date": "2026-12-30",
+        "retrieved_at_utc": "2026-12-31T22:45:40Z",
+        "catalogue_current_date": "31-Dec-2026",
+        "catalogue_previous_date": "30-Dec-2026",
+        "trade_date": "2026-12-31",
         "finality": "final",
         "datasets_count": 2,
         "data_boundaries_count": 3
@@ -138,41 +138,41 @@
     },
     "nse_fo_bhavcopy": {
       "status": "success",
-      "started_at_utc": "2026-12-30T22:52:11.792850+00:00",
-      "completed_at_utc": "2026-12-30T22:52:13.986859+00:00",
+      "started_at_utc": "2026-12-31T22:45:43.041668+00:00",
+      "completed_at_utc": "2026-12-31T22:45:44.642415+00:00",
       "result": {
-        "trade_date": "2026-12-30",
-        "row_count": 38193,
-        "raw_zip_sha256": "2687d76d4b71793f25f0fca2be30549c4603c7905900e344f8e26f1e56696088",
-        "csv_sha256": "19a00f0a47db8e8dd304ab268f43e360e004a69cfe9cf52354ddbbc5d7d0bf47",
-        "manifest_path": "data/raw/fno_bhavcopy/manifests/2026-12-30_2687d76d4b71793f.json",
-        "raw_zip_path": "data/raw/fno_bhavcopy/2026-12-30_2687d76d4b71793f_BhavCopy_NSE_FO_0_0_0_20261230_F_0000.csv.zip",
-        "csv_path": "data/processed/fno_bhavcopy/nse_fo_udiff_2026-12-30_2687d76d4b71793f.csv",
-        "retrieved_at_utc": "2026-12-30T22:52:13Z"
+        "trade_date": "2026-12-31",
+        "row_count": 35758,
+        "raw_zip_sha256": "d5ee966589f1290600caf9f299c162605936502c92b05fad3839c81b0f0cbb9b",
+        "csv_sha256": "da2f75cf44ff198d6709e35be2a382b333d9ae043af8e910af2bb7356963704d",
+        "manifest_path": "data/raw/fno_bhavcopy/manifests/2026-12-31_d5ee966589f12906.json",
+        "raw_zip_path": "data/raw/fno_bhavcopy/2026-12-31_d5ee966589f12906_BhavCopy_NSE_FO_0_0_0_20261231_F_0000.csv.zip",
+        "csv_path": "data/processed/fno_bhavcopy/nse_fo_udiff_2026-12-31_d5ee966589f12906.csv",
+        "retrieved_at_utc": "2026-12-31T22:45:44Z"
       }
     },
     "nse_fo_aggregate_reports": {
       "status": "success",
-      "started_at_utc": "2026-12-30T22:52:13.987183+00:00",
-      "completed_at_utc": "2026-12-30T22:52:15.699932+00:00",
+      "started_at_utc": "2026-12-31T22:45:44.642752+00:00",
+      "completed_at_utc": "2026-12-31T22:45:46.726641+00:00",
       "result": {
         "publisher": "National Stock Exchange of India",
-        "retrieved_at_utc": "2026-12-30T22:52:15Z",
+        "retrieved_at_utc": "2026-12-31T22:45:46Z",
         "datasets_count": 3,
         "attribution_boundary": "Participant reports are category aggregates, not participant-by-stock positions. FII statistics are aggregate FII derivatives data only."
       }
     },
     "nse_bulk_block_deals": {
       "status": "success",
-      "started_at_utc": "2026-12-30T22:52:15.699961+00:00",
-      "completed_at_utc": "2026-12-30T22:52:18.053861+00:00",
+      "started_at_utc": "2026-12-31T22:45:46.726677+00:00",
+      "completed_at_utc": "2026-12-31T22:45:48.780888+00:00",
       "result": {
         "publisher": "National Stock Exchange of India",
         "source_page": "https://www.nseindia.com/report-detail/display-bulk-and-block-deals",
         "api_url": "https://www.nseindia.com/api/historicalOR/bulk-block-short-deals",
-        "retrieved_at_utc": "2026-12-30T22:52:16Z",
-        "requested_from": "2026-12-24",
-        "requested_to": "2026-12-31",
+        "retrieved_at_utc": "2026-12-31T22:45:47Z",
+        "requested_from": "2026-12-25",
+        "requested_to": "2027-01-01",
         "session_bootstrap_http_status": 200,
         "datasets_count": 2,
         "data_boundaries_count": 4
@@ -180,15 +180,15 @@
     },
     "pipeline": {
       "status": "complete",
-      "generated_at_utc": "2026-12-30T22:52:18.053916+00:00",
+      "generated_at_utc": "2026-12-31T22:45:48.780944+00:00",
       "core_market_source_available": true
     }
   },
   "matrix": {
-    "trade_date": "2026-12-30",
+    "trade_date": "2026-12-31",
     "row_count": 500,
-    "output_sha256": "b8b5022133371287a8881ae8719920cc4880cbac691bbe8fa4314a98ea2b9854",
-    "snapshot_path": "data/snapshots/daily_stock_features/daily_stock_features_2026-12-30_b8b5022133371287.csv",
+    "output_sha256": "3718d5284f1bb3a02ee1d9f78578a1d91e8099657f239922ee15650196741231",
+    "snapshot_path": "data/snapshots/daily_stock_features/daily_stock_features_2026-12-31_3718d5284f1bb3a0.csv",
     "scoring_status": "input_matrix_only_no_production_scores"
   }
 }
