@@ -1,0 +1,72 @@
+{
+  "dataset": "nse_cm_security_delivery",
+  "publisher": "National Stock Exchange of India",
+  "reference_url": "https://www.nseindia.com/all-reports",
+  "catalogue_api": "https://www.nseindia.com/api/daily-reports?key=CM",
+  "report": {
+    "kind": "delivery",
+    "display_name": "Full Bhavcopy and Security Deliverable data",
+    "report_key": "CM-BHAVDATA-FULL",
+    "filename": "sec_bhavdata_full_01012027.csv",
+    "trading_date": "2027-01-01",
+    "catalogue_group": "CurrentDay",
+    "download_url": "https://nsearchives.nseindia.in/products/content/sec_bhavdata_full_01012027.csv",
+    "reported_file_size": "392.46 KB",
+    "file_hash_key": "CM-BHAVDATA-FULL-2"
+  },
+  "retrieved_at_utc": "2027-01-01T21:58:50Z",
+  "finality": "final",
+  "trade_date": "2027-01-01",
+  "raw_path": "data/raw/cash_market/delivery_2027-01-01_16577763fa2ddf84.csv",
+  "raw_sha256": "16577763fa2ddf84271a1fa5c37e56ecf63679353ed5597659923b6b034f78ff",
+  "raw_bytes": 401882,
+  "parsed_path": null,
+  "parsed_sha256": null,
+  "parser_version": 1,
+  "validation": {
+    "row_count": 3579,
+    "column_count": 15,
+    "columns": [
+      "SYMBOL",
+      "SERIES",
+      "DATE1",
+      "PREV_CLOSE",
+      "OPEN_PRICE",
+      "HIGH_PRICE",
+      "LOW_PRICE",
+      "LAST_PRICE",
+      "CLOSE_PRICE",
+      "AVG_PRICE",
+      "TTL_TRD_QNTY",
+      "TURNOVER_LACS",
+      "NO_OF_TRADES",
+      "DELIV_QTY",
+      "DELIV_PER"
+    ],
+    "schema_sha256": "a1739ff676a12f307310f2799e661599ca138a8ddbe47032b0ae15876a8e9f16",
+    "distinct_symbols": 3579,
+    "series_counts": {
+      "BE": 159,
+      "BZ": 34,
+      "E1": 3,
+      "EQ": 2834,
+      "GB": 37,
+      "GS": 54,
+      "IV": 11,
+      "RR": 6,
+      "SM": 356,
+      "ST": 85
+    },
+    "delivery_observation_counts": {
+      "reported": 3386,
+      "not_reported_with_trades": 193,
+      "no_trades_delivery_not_reported": 0,
+      "not_reported": 0
+    },
+    "delivery_unreported_by_series": {
+      "BE": 159,
+      "BZ": 34
+    }
+  },
+  "semantic_scope": "security-wise traded and deliverable quantities; not beneficial ownership"
+}
